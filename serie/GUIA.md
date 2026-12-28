@@ -58,6 +58,25 @@ Escribí esto antes que las frases. Si falta alguno, el guion no está listo:
 - El texto de la publicación repite la intriga en la primera línea y trae los pasos para guardar con 📌.
 - Mirá qué funcionó: más guardados que likes es que sirvió; muchos votos es que la duda interesó. Repetí la estructura, no el tema.
 
+### La intriga nunca va sola
+
+Una pregunta abierta sin emoción se olvida. En cada parte, combiná la intriga con **una emoción principal y una secundaria**, elegidas antes de escribir:
+
+- **Suspenso:** quien mira sabe algo que el personaje no. Se ve la sombra antes de que ella se dé vuelta.
+- **Miedo:** algo está mal y se acerca. Primero el sonido, después la imagen, y nunca del todo.
+- **Angustia:** el personaje puede perder algo que quiere, y se nota en la cara y en la voz.
+- **Nervios:** el tiempo corre y se ve: un reloj, una barra, un ruido que se acelera.
+- **Necesidad de saber:** la respuesta está por aparecer y se corta un segundo antes. Es el cierre por defecto.
+- **Alivio y golpe:** parece que se arregló, respira, y ahí cae lo peor. Sirve para que el miedo no canse.
+
+Cómo combinarlas:
+
+- La emoción sube por escalones: empieza en 3 sobre 10, baja un momento cerca de la mitad y termina en 9. Si arranca en 10, no tiene a dónde ir.
+- No repitas la misma pareja dos partes seguidas. Anotá la que usaste en `historia.md`.
+- Se cuenta con todo a la vez: `miedo` y mirada del personaje, cámara más cerca, luz más baja, `tension` que crece, silencio justo antes del golpe.
+- El matiz de cada frase nombra la emoción ("con la voz quebrada", "sin aire"), no solo el volumen.
+- La tensión es del personaje, no del que mira: nada de asustar con su salud, su plata o su seguridad, ni de apurarlo a comprar.
+
 ## Guion
 
 - **El primer segundo decide.** Arrancá con la pregunta o el problema, nunca con un saludo.

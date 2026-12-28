@@ -20,7 +20,7 @@ Final pensado: nadie le robó nada. La memoria distinta se la había cambiado su
 
 ## Partes
 
-1. (001) La PC vuelve del service y anda perfecto, pero el número de serie de la memoria no coincide con la foto. La nueva es mejor: 32 GB en lugar de 16. Enseña: fotos de los números de serie, informe de HWiNFO y probarla al retirarla (libro, "Si igual necesitás un técnico"). Opciones: A la placa de video, B el disco.
+1. (001) La PC vuelve del service y anda perfecto, pero el número de serie de la memoria no coincide con la foto. La nueva es mejor: 32 GB en lugar de 16. Enseña: fotos de los números de serie, informe de HWiNFO y probarla al retirarla (libro, "Si igual necesitás un técnico"). Opciones: A la placa de video, B el disco. Emociones: suspenso y necesidad de saber.
 
 ## Preguntas abiertas
 
