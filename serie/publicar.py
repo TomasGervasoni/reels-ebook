@@ -1,5 +1,5 @@
-"""Publica la parte que sigue en Instagram y en Facebook. Como mucho una por día. Uso: publicar.py CARPETA_CON_NNN | publicar.py votos NNN. Corre en GitHub Actions."""
-import csv, json, os, sys, time
+"""Publica la parte que sigue en Instagram, Facebook y YouTube (este si hay BUFFER_TOKEN). Como mucho una por día. Uso: publicar.py CARPETA_CON_NNN | publicar.py votos NNN. Corre en GitHub Actions."""
+import base64, csv, json, os, sys, time
 from datetime import datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -62,6 +62,29 @@ def facebook(pagina, video, texto):
         return r.json()
     ini = paso(upload_phase="start"); subir(ini["upload_url"], token, video)
     paso(upload_phase="finish", video_id=ini["video_id"], video_state="PUBLISHED", description=texto); return ini["video_id"]
+def youtube(video, texto, nombre):
+    """Sube el Short a YouTube por Buffer (plan gratis, API GraphQL). Necesita BUFFER_TOKEN con assets:write."""
+    import requests
+    h = {"Authorization": f"Bearer {os.environ['BUFFER_TOKEN']}"}
+    def gql(q):
+        r = requests.post("https://api.buffer.com", json={"query": q}, headers=h, timeout=60); d = r.json()
+        if not r.ok or d.get("errors"): raise RuntimeError(f"Buffer {r.status_code}: {str(d)[:400]}")
+        return d["data"]
+    org = gql("{ account { organizations { id } } }")["account"]["organizations"][0]["id"]
+    canal = next(c["id"] for c in gql(f'{{ channels(input: {{ organizationId: "{org}" }}) {{ id service }} }}')["channels"] if c["service"] == "youtube")
+    b64 = lambda t: base64.b64encode(t.encode()).decode()
+    r = requests.post("https://uploads.buffer.com/uploads", data=video, timeout=600, headers={**h, "Tus-Resumable": "1.0.0", "Content-Type": "application/offset+octet-stream", "Upload-Length": str(len(video)), "Upload-Metadata": f"filename {b64(nombre)},organizationId {b64(org)}"})
+    if not r.ok: raise RuntimeError(f"Buffer subida {r.status_code}: {r.text[:400]}")
+    asset = r.json()["id"]
+    for _ in range(30):
+        e = gql(f'{{ assets(input: {{ organizationId: "{org}", ids: ["{asset}"] }}) {{ edges {{ node {{ status }} }} }} }}')["assets"]["edges"]
+        if e and e[0]["node"]["status"] == "ready": break
+        time.sleep(10)
+    titulo = json.dumps(texto.splitlines()[0][:100]); desc = json.dumps(texto)
+    # privacy public y isAiGenerated: la voz y la animación son de IA
+    d = gql(f'mutation {{ createPost(input: {{ channelId: "{canal}", schedulingType: automatic, mode: shareNow, text: {desc}, assets: [{{ video: {{ id: "{asset}" }} }}], metadata: {{ youtube: {{ title: {titulo}, type: short, privacy: public, categoryId: "26", madeForKids: false, isAiGenerated: true }} }} }}) {{ ... on PostActionSuccess {{ post {{ id }} }} ... on MutationError {{ message }} }} }}')["createPost"]
+    if "post" not in d: raise RuntimeError(f"Buffer: {d.get('message')}")
+    return d["post"]["id"]
 def main(cola):
     with REGISTRO.open(encoding="utf-8") as f: filas = list(csv.DictReader(f))
     hoy = str(datetime.now(ZoneInfo("America/Argentina/Cordoba")).date()); n = siguiente(filas, hoy)
@@ -73,6 +96,12 @@ def main(cola):
     opciones = json.loads((c / "episodio.json").read_text(encoding="utf-8")).get("opciones"); pagina, cuenta = cuentas(); ig = instagram(cuenta, video, texto, f"https://raw.githubusercontent.com/{os.environ['GITHUB_REPOSITORY']}/cola/{n:03}/portada.jpg"); fb = ""
     try: fb = facebook(pagina, video, texto)
     except Exception as e: print(f"::warning::salió en Instagram pero no en Facebook: {e}")
+    if os.environ.get("BUFFER_TOKEN"):
+        try: print("YouTube", youtube(video, texto, f"{n:03}.mp4"))
+        except Exception as e: print(f"::warning::no salió en YouTube: {e}")
     with REGISTRO.open("a", newline="", encoding="utf-8") as f: csv.writer(f).writerow([hoy, f"{n:03}", ig, fb, *(comentar(ig, opciones) if opciones else ("", ""))])
     print("Publicado", n, api("GET", ig, fields="permalink")["permalink"])
-if __name__ == "__main__": votos(sys.argv[2]) if sys.argv[1] == "votos" else main(sys.argv[1])
+def solo_youtube(cola, n):
+    c = Path(cola) / f"{int(n):03}"
+    print("YouTube", youtube((c / "video.mp4").read_bytes(), (c / "texto.txt").read_text(encoding="utf-8").strip(), f"{c.name}.mp4"))
+if __name__ == "__main__": votos(sys.argv[2]) if sys.argv[1] == "votos" else solo_youtube(sys.argv[2], sys.argv[3]) if sys.argv[1] == "youtube" else main(sys.argv[1])

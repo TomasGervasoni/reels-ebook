@@ -23,6 +23,7 @@ jobs:
           if git fetch -q --depth 1 origin cola; then git archive FETCH_HEAD | tar -x -C /tmp/cola; else echo "::warning::todavía no hay cola"; fi
       - env:
           META_TOKEN: ${{ secrets.META_TOKEN }}
+          BUFFER_TOKEN: ${{ secrets.BUFFER_TOKEN }}
         run: python serie/publicar.py /tmp/cola
       - if: always()
         run: |

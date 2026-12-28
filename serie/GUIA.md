@@ -39,6 +39,10 @@ Cada parte termina con dos caminos, **A y B**, y la siguiente cuenta el que gan�
 - En la parte 24, las opciones son las dos historias que pueden venir después.
 - Por esto no se adelantan partes: la de hoy se hace a la mañana, con los votos de la de ayer. En el texto va "Votá A o B en los comentarios ❤️".
 
+## Ofrecer el ebook en el video (desde la parte 002)
+
+El video **cierra** invitando a comprar: una frase del narrador y un cartel de máximo 3 s al final, después de la placa de A y B, con «Que nadie más toque tu PC, en el link de la bio» (en YouTube, en el perfil del canal). No tapa las opciones. Sin urgencia inventada, sin descuentos ni testimonios. La 001 ya salió sin esto: ahí el pedido va solo en el texto. Precio: el de la página de venta, verificado antes de nombrarlo.
+
 ## Por qué se queda, lo guarda y vuelve
 
 Escribí esto antes que las frases. Si falta alguno, el guion no está listo:
