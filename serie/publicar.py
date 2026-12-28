@@ -39,8 +39,13 @@ def subir(url, token, video):
 def instagram(cuenta, video, texto, tapa):
     import requests
     portada = {"cover_url": tapa} if tapa and requests.head(tapa, timeout=30).ok else {"thumb_offset": "1000"}  # la tapa diseñada solo se puede leer si el repo es público
-    cont = api("POST", f"{cuenta}/media", media_type="REELS", upload_type="resumable", caption=texto, is_ai_generated="true", **portada)["id"]
-    subir(f"https://rupload.facebook.com/ig-api-upload/{V}/{cont}", os.environ["META_TOKEN"], video)
+    for intento in range(4):  # la subida a veces falla del lado de Instagram: cada intento usa un contenedor nuevo y nada se publica hasta el final
+        cont = api("POST", f"{cuenta}/media", media_type="REELS", upload_type="resumable", caption=texto, is_ai_generated="true", **portada)["id"]
+        try: subir(f"https://rupload.facebook.com/ig-api-upload/{V}/{cont}", os.environ["META_TOKEN"], video); break
+        except RuntimeError as e:
+            print(f"::warning::intento {intento + 1}: {e}")
+            if intento == 3: raise
+            time.sleep(30)
     for _ in range(40):
         estado = api("GET", cont, fields="status_code")["status_code"]
         if estado == "FINISHED": break
