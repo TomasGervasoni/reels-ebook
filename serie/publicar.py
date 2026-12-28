@@ -1,4 +1,4 @@
-"""Publica la parte que sigue en Instagram y, si hay página, en Facebook. Como mucho una por día. Uso: publicar.py CARPETA_CON_NNN | publicar.py votos NNN. Corre en GitHub Actions."""
+"""Publica la parte que sigue en Instagram y en Facebook. Como mucho una por día. Uso: publicar.py CARPETA_CON_NNN | publicar.py votos NNN. Corre en GitHub Actions."""
 import csv, json, os, sys, time
 from datetime import datetime
 from pathlib import Path
@@ -27,6 +27,11 @@ def api(metodo, ruta, **datos):
     r = requests.request(metodo, f"{GRAPH}/{ruta}", headers={"Authorization": f"Bearer {os.environ['META_TOKEN']}"}, **{"params" if metodo == "GET" else "data": datos}, timeout=60)
     if not r.ok: raise RuntimeError(f"Meta {r.status_code}: {r.text[:400]}")
     return r.json()
+def cuentas():
+    """La única página que ve la clave y su Instagram. Si viera más de una, no publica: podría ser la marca equivocada."""
+    p = api("GET", "me/accounts", fields="name,instagram_business_account")["data"]
+    if len(p) != 1 or "instagram_business_account" not in p[0]: raise SystemExit(f"Error: la clave tiene que ver una sola página con Instagram vinculado; ve: {[x['name'] for x in p]}")
+    return p[0]["id"], p[0]["instagram_business_account"]["id"]
 def subir(url, token, video):
     import requests
     r = requests.post(url, data=video, timeout=300, headers={"Authorization": f"OAuth {token}", "offset": "0", "file_size": str(len(video))})
@@ -60,10 +65,9 @@ def main(cola):
     if not (c / "video.mp4").exists(): return print(f"::warning::la carpeta {n:03} todavía no está lista")
     texto, video = (c / "texto.txt").read_text(encoding="utf-8").strip(), (c / "video.mp4").read_bytes()
     assert texto and len(texto) <= 2200, "falta el texto o es demasiado largo"
-    opciones = json.loads((c / "episodio.json").read_text(encoding="utf-8")).get("opciones"); ig = instagram(os.environ["IG_ID"], video, texto, f"https://raw.githubusercontent.com/{os.environ['GITHUB_REPOSITORY']}/cola/{n:03}/portada.jpg"); fb = ""
-    if os.environ.get("FB_PAGE_ID"):
-        try: fb = facebook(os.environ["FB_PAGE_ID"], video, texto)
-        except Exception as e: print(f"::warning::salió en Instagram pero no en Facebook: {e}")
+    opciones = json.loads((c / "episodio.json").read_text(encoding="utf-8")).get("opciones"); pagina, cuenta = cuentas(); ig = instagram(cuenta, video, texto, f"https://raw.githubusercontent.com/{os.environ['GITHUB_REPOSITORY']}/cola/{n:03}/portada.jpg"); fb = ""
+    try: fb = facebook(pagina, video, texto)
+    except Exception as e: print(f"::warning::salió en Instagram pero no en Facebook: {e}")
     with REGISTRO.open("a", newline="", encoding="utf-8") as f: csv.writer(f).writerow([hoy, f"{n:03}", ig, fb, *(comentar(ig, opciones) if opciones else ("", ""))])
     print("Publicado", n, api("GET", ig, fields="permalink")["permalink"])
 if __name__ == "__main__": votos(sys.argv[2]) if sys.argv[1] == "votos" else main(sys.argv[1])
