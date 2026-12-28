@@ -101,4 +101,7 @@ def main(cola):
         except Exception as e: print(f"::warning::no salió en YouTube: {e}")
     with REGISTRO.open("a", newline="", encoding="utf-8") as f: csv.writer(f).writerow([hoy, f"{n:03}", ig, fb, *(comentar(ig, opciones) if opciones else ("", ""))])
     print("Publicado", n, api("GET", ig, fields="permalink")["permalink"])
-if __name__ == "__main__": votos(sys.argv[2]) if sys.argv[1] == "votos" else main(sys.argv[1])
+def solo_youtube(cola, n):
+    c = Path(cola) / f"{int(n):03}"
+    print("YouTube", youtube((c / "video.mp4").read_bytes(), (c / "texto.txt").read_text(encoding="utf-8").strip(), f"{c.name}.mp4"))
+if __name__ == "__main__": votos(sys.argv[2]) if sys.argv[1] == "votos" else solo_youtube(sys.argv[2], sys.argv[3]) if sys.argv[1] == "youtube" else main(sys.argv[1])
