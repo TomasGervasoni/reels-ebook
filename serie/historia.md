@@ -1,0 +1,23 @@
+# Lo que ya pasó
+
+Es la memoria de la serie: leela entera antes de escribir. Se agrega un renglón por parte.
+
+## La marca (no cambia nunca)
+
+- Vende el ebook "Que nadie más toque tu PC", en español e inglés. Instagram: @ebokspdfs.
+- En el texto: "Link en la bio" (https://que-nadie-toque-tu-pc.tomigervasoni3.workers.dev). El precio se verifica en la página antes de nombrarlo.
+- Todo dato técnico sale del ebook. Anotá el capítulo en el renglón de la parte. Este repo es público: no va ningún archivo ni capítulo del libro.
+- Tono cómplice, sin acusar: hay muchos técnicos honestos, se dice "hay casos". Sin nombres de comercios, marcas ni logos.
+- No se promete reparar cualquier PC ni armarla en 30 minutos. Lo riesgoso va al técnico. Sin testimonios ni cantidades de clientes inventados.
+- De cada 10 partes, 7 enseñan, 2 dan confianza y 1 vende.
+- Imagen: `claro: true`, `placa: "#0b6b4b"`, `acento: "#ff8a3d"`, set `banco`. Frases cortas y poco texto en pantalla, para que se pueda traducir.
+
+# Historia 1: NADIE TOCA MI PC (carpetas 001 a 024)
+
+Conflicto: a Lauti le devuelven la PC y algo no cierra. En cada parte revisa una pieza, y quien mira aprende a revisarla.
+Personajes y voces: narrador (`n`, Sadachbia), que le habla a quien mira. Lauti (`yo`) actúa y no habla.
+Final pensado: nadie le robó nada. La memoria distinta se la había cambiado su hermana para regalarle el doble, y se olvidó de avisarle. Lauti, que ya sabe revisar todo, le arma la PC a ella.
+
+## Partes
+
+## Preguntas abiertas

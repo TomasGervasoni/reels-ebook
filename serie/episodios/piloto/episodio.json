@@ -1,0 +1,600 @@
+{
+ "titulo": "NADIE TOCA MI PC",
+ "numero": 1,
+ "claro": true,
+ "acento": "#ff8a3d",
+ "placa": "#0b6b4b",
+ "colores": {
+  "n": "#ffb454"
+ },
+ "gemini": {
+  "n": "Sadachbia"
+ },
+ "direccion": "x",
+ "cortes": [
+  {
+   "dice": [
+    "n",
+    "narrador joven, con energía, cómplice",
+    "¿Qué harías si te devuelven la PC con otra memoria adentro?"
+   ],
+   "pausa": 0.15
+  },
+  {
+   "dice": [
+    "n",
+    "narrador joven, con energía, cómplice",
+    "Antes de entregarla, sacale una foto a cada número de serie."
+   ],
+   "pausa": 0.12
+  },
+  {
+   "dice": [
+    "n",
+    "narrador joven, con energía, cómplice",
+    "Cuando la retirás, los comparás uno por uno."
+   ],
+   "pausa": 0.12
+  },
+  {
+   "dice": [
+    "n",
+    "narrador joven, con energía, cómplice",
+    "Y la encendés ahí mismo, antes de irte."
+   ],
+   "pausa": 0.12
+  },
+  {
+   "dice": [
+    "n",
+    "narrador joven, con energía, cómplice",
+    "Mandáselo a ese amigo que dejó la PC en el service."
+   ],
+   "pausa": 0.15
+  }
+ ],
+ "gancho": {
+  "arriba": "Te devuelven la PC",
+  "abajo": "con otra memoria",
+  "hasta": {
+   "linea": 1,
+   "mas": -0.1
+  }
+ },
+ "pregunta": "¿Prende y no da imagen?",
+ "cola": 0.7,
+ "lluvia": [
+  [
+   0,
+   0
+  ]
+ ],
+ "tension": [
+  [
+   0,
+   0
+  ]
+ ],
+ "ritmo": {
+  "bpm": 108,
+  "vol": 0.8
+ },
+ "planos": [
+  {
+   "desde": 0,
+   "set": "banco",
+   "camara": {
+    "pos": [
+     [
+      0.35,
+      1.5,
+      3.1
+     ],
+     [
+      0.05,
+      1.25,
+      2.3
+     ]
+    ],
+    "mira": [
+     [
+      0.05,
+      0.75,
+      0
+     ],
+     [
+      -0.2,
+      0.75,
+      0
+     ]
+    ],
+    "fov": [
+     42,
+     38
+    ]
+   },
+   "pantalla": {
+    "lineas": [
+     "HOLA"
+    ]
+   }
+  },
+  {
+   "desde": {
+    "linea": 0,
+    "mas": -0.12,
+    "palabra": 7
+   },
+   "set": "banco",
+   "golpe": 0.05,
+   "camara": {
+    "pos": [
+     [
+      0.35,
+      1.0,
+      1.25
+     ],
+     [
+      0.2,
+      0.95,
+      0.85
+     ]
+    ],
+    "mira": [
+     -0.17,
+     0.8,
+     -0.1
+    ],
+    "fov": 36
+   },
+   "piezas": {
+    "ram2": {
+     "alerta": true
+    },
+    "ram4": {
+     "alerta": true
+    }
+   }
+  },
+  {
+   "desde": {
+    "linea": 1,
+    "mas": -0.1
+   },
+   "dura": 0.8,
+   "set": "banco",
+   "camara": {
+    "pos": [
+     [
+      -0.1,
+      1.1,
+      1.5
+     ],
+     [
+      -0.1,
+      1.0,
+      1.45
+     ]
+    ],
+    "mira": [
+     -0.15,
+     0.85,
+     0.2
+    ],
+    "fov": 38
+   },
+   "pc": {
+    "prendida": 0
+   },
+   "piezas": {
+    "ram2": {
+     "pos": [
+      [
+       0,
+       0,
+       0
+      ],
+      [
+       -0.03,
+       0.1,
+       0.62
+      ]
+     ],
+     "giro": [
+      [
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       -90,
+       0
+      ]
+     ],
+     "etiqueta": "N/S 7K2-0418"
+    },
+    "mano": {
+     "ver": true,
+     "dedos": "agarra",
+     "pos": [
+      [
+       0.0,
+       0.75,
+       0.12
+      ],
+      [
+       -0.17,
+       0.67,
+       0.62
+      ]
+     ],
+     "giro": [
+      50,
+      0,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "desde": {
+    "linea": 1,
+    "mas": -0.1,
+    "palabra": 4
+   },
+   "set": "banco",
+   "destello": 0.75,
+   "camara": {
+    "pos": [
+     [
+      -0.13,
+      0.95,
+      2.0
+     ],
+     [
+      -0.13,
+      0.93,
+      1.9
+     ]
+    ],
+    "mira": [
+     -0.13,
+     0.88,
+     0.5
+    ],
+    "fov": 34
+   },
+   "pc": {
+    "prendida": 0
+   },
+   "piezas": {
+    "ram2": {
+     "pos": [
+      0.05,
+      0.1,
+      0.62
+     ],
+     "giro": [
+      0,
+      -90,
+      -90
+     ],
+     "etiqueta": "N/S 7K2-0418"
+    },
+    "celular": {
+     "ver": true,
+     "pos": [
+      [
+       0.45,
+       0.55,
+       0.8
+      ],
+      [
+       -0.13,
+       0.86,
+       0.8
+      ]
+     ],
+     "giro": [
+      -4,
+      0,
+      0
+     ],
+     "pantalla": "N/S 7K2-0418",
+     "escala": 0.85
+    }
+   },
+   "dura": 0.6
+  },
+  {
+   "desde": {
+    "linea": 2,
+    "mas": -0.1
+   },
+   "set": "banco",
+   "camara": {
+    "pos": [
+     [
+      -0.13,
+      0.97,
+      2.1
+     ],
+     [
+      -0.13,
+      0.95,
+      1.95
+     ]
+    ],
+    "mira": [
+     -0.13,
+     0.91,
+     0.5
+    ],
+    "fov": 34
+   },
+   "pc": {
+    "prendida": 0
+   },
+   "piezas": {
+    "ram2": {
+     "pos": [
+      [
+       -0.4,
+       0.24,
+       0.62
+      ],
+      [
+       0.05,
+       0.24,
+       0.62
+      ]
+     ],
+     "giro": [
+      0,
+      -90,
+      -90
+     ],
+     "etiqueta": "N/S 7K2-0418",
+     "tono": "#0b8a5c"
+    },
+    "ram4": {
+     "pos": [
+      [
+       0.4,
+       -0.02,
+       0.62
+      ],
+      [
+       -0.045,
+       -0.02,
+       0.62
+      ]
+     ],
+     "giro": [
+      0,
+      -90,
+      -90
+     ],
+     "etiqueta": "N/S 3B9-7752",
+     "tono": "#c22d12",
+     "alerta": true
+    }
+   },
+   "dura": 0.6
+  },
+  {
+   "desde": {
+    "linea": 3,
+    "mas": -0.1
+   },
+   "dura": 0.55,
+   "set": "banco",
+   "camara": {
+    "pos": [
+     [
+      -0.75,
+      1.75,
+      1.15
+     ],
+     [
+      -0.65,
+      1.7,
+      1.0
+     ]
+    ],
+    "mira": [
+     0.08,
+     1.17,
+     0.12
+    ],
+    "fov": 38
+   },
+   "pc": {
+    "prendida": 0
+   },
+   "piezas": {
+    "mano": {
+     "ver": true,
+     "pos": [
+      [
+       0.14,
+       1.5,
+       0.55
+      ],
+      [
+       0.1,
+       1.265,
+       0.3
+      ]
+     ],
+     "giro": [
+      -28,
+      0,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "desde": {
+    "linea": 3,
+    "mas": 0.0,
+    "palabra": 3
+   },
+   "set": "banco",
+   "camara": {
+    "pos": [
+     [
+      0.45,
+      1.15,
+      2.75
+     ],
+     [
+      0.55,
+      1.1,
+      2.5
+     ]
+    ],
+    "mira": [
+     0.86,
+     0.72,
+     -0.4
+    ],
+    "fov": 43
+   },
+   "pantalla": {
+    "lineas": [
+     "LISTO",
+     "16 GB"
+    ],
+    "fondo": "#0b6b4b"
+   }
+  },
+  {
+   "desde": {
+    "linea": 4,
+    "mas": -0.1
+   },
+   "set": "banco",
+   "camara": {
+    "pos": [
+     [
+      0.1,
+      1.5,
+      2.7
+     ],
+     [
+      0.12,
+      1.45,
+      2.35
+     ]
+    ],
+    "mira": [
+     0.12,
+     1.1,
+     -0.4
+    ],
+    "fov": 40
+   },
+   "pantalla": {
+    "lineas": [
+     "LISTO"
+    ]
+   },
+   "actores": {
+    "yo": {
+     "pos": [
+      0.38,
+      -0.3,
+      -1.4
+     ],
+     "giro": [
+      -12,
+      -4
+     ],
+     "ceja": 0.2,
+     "mano": -1.5,
+     "codo": 1.0,
+     "hy": [
+      -0.3,
+      0.1
+     ],
+     "sonrisa": 1
+    }
+   }
+  }
+ ],
+ "sonidos": [
+  {
+   "tipo": "mal",
+   "en": {
+    "linea": 0,
+    "mas": 0,
+    "palabra": 7
+   }
+  },
+  {
+   "tipo": "barrido",
+   "en": {
+    "linea": 1,
+    "mas": -0.1
+   }
+  },
+  {
+   "tipo": "foto",
+   "en": {
+    "linea": 1,
+    "mas": 0.62,
+    "palabra": 4
+   }
+  },
+  {
+   "tipo": "barrido",
+   "en": {
+    "linea": 2,
+    "mas": -0.1
+   }
+  },
+  {
+   "tipo": "mal",
+   "en": {
+    "linea": 2,
+    "mas": 0.55
+   }
+  },
+  {
+   "tipo": "clic",
+   "en": {
+    "linea": 3,
+    "mas": 0.55
+   }
+  },
+  {
+   "tipo": "ventilador",
+   "en": {
+    "linea": 3,
+    "mas": 0.6
+   },
+   "hasta": {
+    "linea": 4,
+    "mas": 1
+   }
+  },
+  {
+   "tipo": "bien",
+   "en": {
+    "linea": 3,
+    "mas": 0.1,
+    "palabra": 3
+   }
+  },
+  {
+   "tipo": "pop",
+   "en": {
+    "linea": 4,
+    "mas": -0.1
+   }
+  }
+ ]
+}

@@ -1,0 +1,36 @@
+name: Publicar
+on:
+  schedule: # varias pasadas porque GitHub saltea algunas; sale como mucho una por día
+    - cron: "24 15 * * *"
+    - cron: "24 16 * * *"
+    - cron: "54 17 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: publicar
+jobs:
+  publicar:
+    if: vars.PUBLICAR == 'true' # apagado hasta que el dueño lo prenda
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+      - run: |
+          pip install -q requests
+          mkdir -p /tmp/cola
+          if git fetch -q --depth 1 origin cola; then git archive FETCH_HEAD | tar -x -C /tmp/cola; else echo "::warning::todavía no hay cola"; fi
+      - env:
+          META_TOKEN: ${{ secrets.META_TOKEN }}
+          IG_ID: ${{ vars.IG_ID }}
+          FB_PAGE_ID: ${{ vars.FB_PAGE_ID }}
+        run: python serie/publicar.py /tmp/cola
+      - if: always()
+        run: |
+          git config user.name bot
+          git config user.email bot@users.noreply.github.com
+          git add serie/publicados.csv
+          git diff --cached --quiet && exit 0
+          git commit -qm "Publicada una parte"
+          git pull -q --rebase --autostash && git push -q
