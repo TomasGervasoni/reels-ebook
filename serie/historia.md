@@ -15,9 +15,13 @@ Es la memoria de la serie: leela entera antes de escribir. Se agrega un renglón
 # Historia 1: NADIE TOCA MI PC (carpetas 001 a 024)
 
 Conflicto: a Lauti le devuelven la PC y algo no cierra. En cada parte revisa una pieza, y quien mira aprende a revisarla.
-Personajes y voces: narrador (`n`, Sadachbia), que le habla a quien mira. Lauti (`yo`) actúa y no habla.
+Personajes y voces: narrador (`n`, Sadachbia), que le habla a quien mira. Lauti (`yo`) actúa y no habla: rubio, ojos verdes, piel muy clara, campera naranja. Es la versión 3D de Tomás, no se cambia.
 Final pensado: nadie le robó nada. La memoria distinta se la había cambiado su hermana para regalarle el doble, y se olvidó de avisarle. Lauti, que ya sabe revisar todo, le arma la PC a ella.
 
 ## Partes
 
+1. (001) La PC vuelve del service y anda perfecto, pero el número de serie de la memoria no coincide con la foto. La nueva es mejor: 32 GB en lugar de 16. Enseña: fotos de los números de serie, informe de HWiNFO y probarla al retirarla (libro, "Si igual necesitás un técnico"). Opciones: A la placa de video, B el disco.
+
 ## Preguntas abiertas
+
+- ¿Quién le cambió la memoria por una más cara, y por qué?

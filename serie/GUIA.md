@@ -4,7 +4,7 @@
 cd serie && npm i --silent && bash preparar.sh && python3 prueba.py
 ```
 
-1. Leé `historia.md` entero y un modelo: `episodios/piloto/episodio.json` (narrador) o `episodios/suspenso/episodio.json` (dos personajes).
+1. Leé `historia.md` entero y un modelo: `episodios/narrador/episodio.json` (narrador) o `episodios/suspenso/episodio.json` (dos personajes).
 2. Mirá qué eligió el público (`./votos.sh` con el número anterior) y escribí `episodios/NNN/episodio.json`.
 3. Sin voces todavía, `python3 tiempos.py episodios/NNN && python3 filmar.py episodios/NNN hoja` muestra los planos con tiempos estimados. Acomodá la cámara ahí, que es gratis.
 4. `./lanzar.sh NNN` graba las voces (2 tomas).
@@ -39,10 +39,29 @@ Cada parte termina con dos caminos, **A y B**, y la siguiente cuenta el que gan�
 - En la parte 24, las opciones son las dos historias que pueden venir después.
 - Por esto no se adelantan partes: la de hoy se hace a la mañana, con los votos de la de ayer. En el texto va "Votá A o B en los comentarios ❤️".
 
+## Por qué se queda, lo guarda y vuelve
+
+Escribí esto antes que las frases. Si falta alguno, el guion no está listo:
+
+1. **Gancho (0 a 2 s): algo que no cierra.** Un hecho raro, no un tema. "Esta PC volvió del service. Y adentro hay algo que no es suyo" sí; "Hoy vemos cómo revisar tu PC" no. El primer cuadro ya muestra lo raro.
+2. **Pregunta abierta (3 a 8 s).** Se plantea y no se contesta. Tiene que seguir abierta cuando termina el video.
+3. **Sorpresa a mitad de camino.** Algo contradice lo que la persona venía pensando: anda perfecto, y ahí empieza lo raro.
+4. **Motivo para guardarlo.** Dos o tres pasos numerados que va a necesitar otro día, avisados con una razón concreta: "Guardate esto, que el día que la dejes no te vas a acordar". Que sirvan aunque no vea nada más.
+5. **Motivo para mandarlo.** Una situación en la que cualquiera piensa en un amigo. En una parte de cada tres, no en todas.
+6. **Giro final (últimos 5 s).** Una respuesta chica que abre una pregunta más grande: la memoria no falta, es mejor que la suya. Nunca cierres con un resumen.
+7. **Voto.** Las opciones A y B salen de esa duda, y las dos dan curiosidad.
+
+- La intriga tiene respuesta: anotá en `historia.md` cada pregunta que abrís y en qué parte se contesta. Prometer algo que no llega quema la serie.
+- Cada parte contesta la duda anterior en los primeros 5 segundos, y el que llega de nuevo entiende igual.
+- El miedo se usa para cuidar, no para exagerar. Sin datos falsos, sin acusar y sin urgencia inventada.
+- La imagen acompaña: clara y rápida cuando enseña, oscura y lenta cuando hay misterio, con música baja y latidos en el giro.
+- El texto de la publicación repite la intriga en la primera línea y trae los pasos para guardar con 📌.
+- Mirá qué funcionó: más guardados que likes es que sirvió; muchos votos es que la duda interesó. Repetí la estructura, no el tema.
+
 ## Guion
 
 - **El primer segundo decide.** Arrancá con la pregunta o el problema, nunca con un saludo.
-- Narrador: 60 a 110 palabras (25 a 45 s), segunda persona, frases de 5 a 15 palabras, un verbo de acción por frase. Forma: pregunta, problema, dos a cuatro pasos, resultado, "mandáselo a ese amigo que…".
+- Narrador: 60 a 110 palabras (25 a 45 s), frases de 5 a 15 palabras, un verbo de acción por frase. Modelo: `episodios/narrador/episodio.json`.
 - Suspenso: 8 a 10 frases de 1 a 8 palabras, 22 a 30 s. Abre resolviendo el final anterior y cierra con algo peor.
 - Un plano nuevo cada 1 a 3 s. Lo que se nombra, se ve en ese momento.
 - Nada de violencia, armas, autolesiones, sexo, política, religión, marcas ni famosos.
@@ -88,7 +107,7 @@ La mesa está en y = 0. El gabinete ocupa x de -0.9 a 0.2 y llega a 1.13 de alto
 
 `caro`, `nico`, `hombre` y `yo`. `giro` 0 mira hacia z positivo. Expresión: `miedo`, `ceja`, `enojo`, `parpado`, `sonrisa`, `ox`, `oy` (mirada), `hx`, `hy` (cabeza). Cuerpo: `inc`, `paso` (camina), `tel`, `mano`, `codo`, `manod`, `codod`. Primer plano: 1.2 m, `fov` de 25 a 34.
 
-Para otro lugar, objeto o personaje, agregalo: personajes en `elenco` (`escena.js`), objetos y sets copiando la forma de `banco.js`. Volvé a sacar la hoja del piloto y mirá que siga igual.
+Para otro lugar, objeto o personaje, agregalo: personajes en `elenco` (`escena.js`), objetos y sets copiando la forma de `banco.js`. Volvé a sacar la hoja del modelo y mirá que siga igual.
 
 ## Publicación
 

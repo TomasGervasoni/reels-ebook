@@ -17,7 +17,7 @@ function lienzo(w, h, f) { const c = document.createElement('canvas'); c.width =
 /* ---------- elenco ---------- */
 const PIEL = '#e39a6b', PELO = '#3a1a30';
 /** Una persona. pelo: rulos | corto | nada; con sombrero, barba, aros y saco largo si hace falta. */
-export function persona({ piel = PIEL, pelo = PELO, ropa = '#1f8f86', ropa2 = '#176f68', remera = '#fff1d6', pantalon = '#27305c', peinado = 'rulos', aros = false, sombrero = null, barba = null, saco = false, alto = 1 }) {
+export function persona({ piel = PIEL, pelo = PELO, ropa = '#1f8f86', ropa2 = '#176f68', remera = '#fff1d6', pantalon = '#27305c', peinado = 'rulos', aros = false, sombrero = null, barba = null, saco = false, alto = 1, ojos = null }) {
   const raiz = g(), PIEL = piel, PELO = pelo, CAMP = ropa; raiz.scale.setScalar(alto); const c = raiz.c = g(raiz), t = c.torso = g(c, 0, .92, 0);
   m(deforma(cil(.2, .17, .34, 8), .008), mat(CAMP), 0, .3, 0, t).scale.z = .72; m(cil(.17, .19, .2, 8), mat(CAMP), 0, .06, 0, t).scale.z = .75;
   m(caja(.12, .36, .03), mat(remera), 0, .28, .137, t);
@@ -26,7 +26,7 @@ export function persona({ piel = PIEL, pelo = PELO, ropa = '#1f8f86', ropa2 = '#
   const h = c.cabeza = g(t, 0, .56, .01);
   const cr = deforma(new T.IcosahedronGeometry(.135, 3), .0022); cr.scale(1, 1.18, .98); m(cr, mat(PIEL), 0, .12, 0, h);
   m(new T.ConeGeometry(.018, .05, 4), mat(new T.Color(piel).multiplyScalar(.9)), 0, .1, .14, h).rotation.x = -.35;
-  c.ojos = [-1, 1].map(s => { const o = g(h, s * .05, .13, .112); m(new T.SphereGeometry(.025, 10, 8), mat('#e9e2dc', { flatShading: false, roughness: .4 }), 0, 0, 0, o).scale.z = .5; const p = o.p = m(new T.SphereGeometry(.0145, 8, 6), mat('#2a120e', { roughness: .15, flatShading: false }), 0, 0, .009, o); p.scale.z = .6; o.brillo = m(new T.SphereGeometry(.004, 5, 4), luzm('#fff', 1.5), .006, .007, .018, o); return o; });
+  c.ojos = [-1, 1].map(s => { const o = g(h, s * .05, .13, .112); m(new T.SphereGeometry(.025, 10, 8), mat('#e9e2dc', { flatShading: false, roughness: .4 }), 0, 0, 0, o).scale.z = .5; const p = o.p = m(new T.SphereGeometry(.0145, 8, 6), mat('#2a120e', { roughness: .15, flatShading: false }), 0, 0, .009, o); p.scale.z = .6; if (ojos) { p.material = mat(ojos, { roughness: .2, flatShading: false }); m(new T.SphereGeometry(.0075, 8, 6), mat('#14100e', { roughness: .15, flatShading: false }), 0, 0, .0095, p); } o.brillo = m(new T.SphereGeometry(.004, 5, 4), luzm('#fff', 1.5), .006, .007, .018, o); return o; });
   c.cejas = [-1, 1].map(s => { const o = m(caja(.055, .011, .012), mat(PELO), s * .053, .182, .126, h); o.rotation.z = -s * .08; return o; });
   c.boca = m(new T.SphereGeometry(.026, 9, 7), mat('#4a0f1c', { roughness: .5 }), 0, .045, .122, h); c.boca.scale.set(1, .16, .4);
   c.labio = m(caja(.05, .007, .01), mat('#b5594e'), 0, .052, .128, h);
@@ -37,6 +37,8 @@ export function persona({ piel = PIEL, pelo = PELO, ropa = '#1f8f86', ropa2 = '#
   for (const s of [-1, 1]) for (let i = 0; i < 6; i++) m(deforma(new T.IcosahedronGeometry(az(.045, .065), 0), .01), pg, s * az(.14, .19), az(-.06, .12), az(-.08, .02), h);
   }
   if (peinado === 'corto') for (let i = 0; i < 30; i++) { const a = az(0, 6.283), e = az(.35, 1.5), r = .148; const x = Math.cos(a) * Math.cos(e) * r, z = Math.sin(a) * Math.cos(e) * r; if (z > .09 && e < .7) continue; m(deforma(new T.IcosahedronGeometry(az(.03, .048), 0), .008), pg, x, .15 + Math.sin(e) * r * 1.1, z - .015, h); }
+  if (peinado === 'flequillo') { for (let i = 0; i < 34; i++) { const a = az(0, 6.283), e = az(.2, 1.5), r = .15, x = Math.cos(a) * Math.cos(e) * r, z = Math.sin(a) * Math.cos(e) * r; if (z > .05 && e < .9) continue; const o = m(deforma(new T.IcosahedronGeometry(az(.04, .056), 0), .008), pg, x, .15 + Math.sin(e) * r * 1.08, z - .015, h); o.scale.set(1.25, .75, 1); }
+    for (let i = 0; i < 9; i++) { const x = -.118 + i * .0295, o = m(deforma(new T.ConeGeometry(.03, .115, 5), .006), pg, x, .235 - Math.abs(x + .02) * .28, .118 - x * x * 3.2, h); o.rotation.set(Math.PI + .3, 0, .75 - i * .09); } }
   if (barba) for (let i = 0; i < 34; i++) { const a = az(.25, 2.9), y = az(-.055, .055); m(deforma(new T.IcosahedronGeometry(az(.02, .034), 0), .006), mat(barba), Math.cos(a) * .118, y - (y > .02 && Math.abs(Math.cos(a)) < .5 ? .05 : 0), Math.sin(a) * .118 + .005, h); }
   if (sombrero) { m(cil(.27, .27, .018, 14), mat(sombrero), 0, .232, 0, h); m(cil(.125, .155, .15, 10), mat(sombrero), 0, .3, 0, h); m(cil(.157, .159, .03, 10), mat('#5a1f1a'), 0, .25, 0, h); }
   if (saco) { m(deforma(cil(.2, .27, .75, 8), .006), mat(CAMP), 0, -.25, 0, t).scale.z = .75; }
@@ -50,7 +52,7 @@ export function persona({ piel = PIEL, pelo = PELO, ropa = '#1f8f86', ropa2 = '#
 export const elenco = {
   caro: persona({ aros: true }),
   nico: persona({ ropa: '#c8752c', ropa2: '#8f4d18', remera: '#2b3350', pantalon: '#3a3a44', pelo: '#2a1a14', peinado: 'corto', alto: 1.06 }),
-  yo: persona({ ropa: '#c2410c', ropa2: '#8f2f08', remera: '#fff1d6', pantalon: '#22302c', pelo: '#2a1a14', peinado: 'corto' }),
+  yo: persona({ ropa: '#c2410c', ropa2: '#8f2f08', remera: '#fff1d6', pantalon: '#22302c', piel: '#ffdcc6', pelo: '#d9a95c', peinado: 'flequillo', ojos: '#3f9a5a' }),
   hombre: persona({ piel: '#b98a6a', ropa: '#1b1d27', ropa2: '#0f1017', remera: '#4a4038', pantalon: '#15161d', pelo: '#8d8a88', peinado: 'nada', barba: '#a7a29c', sombrero: '#30303f', saco: true, alto: 1.1 }),
 };
 /* ---------- calle ---------- */
