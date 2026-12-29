@@ -28,6 +28,8 @@ Final pensado: nadie le robó nada. La memoria distinta se la había cambiado su
 
 4. (004) Ustedes eligieron A (votos de la 003: A 0, B 0, gana A por regla). Lauti abre la carpeta: hay un solo archivo, un presupuesto; Cami escribe "Abrilo, Lauti". Enseña: presupuesto por escrito, constancia de lo que dejás y nunca entregar la contraseña del correo (libro, "Antes de entregarla"). Opciones: A abre el archivo, B le pregunta a Cami. Emociones: nervios y necesidad de saber. Primera con formato de una palabra por vez e invitación a ver la parte 1 en el perfil.
 
+5. (005) Hoy: Lauti abre el archivo (votos de la 004: A 0, B 0, gana A por regla; no se dice que el público eligió). No es un presupuesto sino una lista de pruebas; Cami escribe "¿Y las pruebas?". Enseña: MemTest86 sin errores, Cinebench 10 min bajo 95 °C, FurMark 10 a 15 min bajo 85 °C (libro, cap. "Probar que quedó bien"). Opciones: A hace las pruebas, B revisa la PC por dentro. Emociones: nervios y necesidad de saber.
+
 ## Preguntas abiertas
 
 - ¿Quién le cambió la memoria por una más cara, y por qué? (se contesta en la parte 12 o antes)
