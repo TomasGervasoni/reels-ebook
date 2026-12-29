@@ -29,8 +29,9 @@ def api(metodo, ruta, **datos):
     return r.json()
 def cuentas():
     """La única página que ve la clave y su Instagram. Si viera más de una, no publica: podría ser la marca equivocada."""
-    p = api("GET", "me/accounts", fields="name,instagram_business_account")["data"]
+    p = api("GET", "me/accounts", fields="name,instagram_business_account{username}")["data"]
     if len(p) != 1 or "instagram_business_account" not in p[0]: raise SystemExit(f"Error: la clave tiene que ver una sola página con Instagram vinculado; ve: {[x['name'] for x in p]}")
+    if p[0]["instagram_business_account"].get("username") != "ebokspdfs": raise SystemExit(f"Error: el Instagram vinculado es {p[0]['instagram_business_account'].get('username')}, no ebokspdfs; no publico")
     return p[0]["id"], p[0]["instagram_business_account"]["id"]
 def subir(url, token, video):
     import requests
