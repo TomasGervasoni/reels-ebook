@@ -22,6 +22,9 @@ Final pensado: nadie le robó nada. La memoria distinta se la había cambiado su
 
 1. (001) La PC vuelve del service y anda perfecto, pero el número de serie de la memoria no coincide con la foto. La nueva es mejor: 32 GB en lugar de 16. Enseña: fotos de los números de serie, informe de HWiNFO y probarla al retirarla (libro, "Si igual necesitás un técnico"). Opciones: A la placa de video, B el disco. Emociones: suspenso y necesidad de saber.
 
+2. (002) Ustedes eligieron A (sin votos legibles: Meta bloqueó la lectura, gana A por regla). La placa de video es la misma y todo coincide; la temperatura máxima de ejemplo es 68 °C. Llega un mensaje de "Cami": "¿Y? ¿Anda?". Enseña: modelo exacto en HWiNFO contra el informe, número de serie contra la foto y temperatura tras 10 minutos de juego (libro, "Tus primeros 30 minutos" y "Si igual necesitás un técnico"). Opciones: A le contesta el mensaje, B llama al service. Emociones: alivio y golpe, suspenso. Desde esta parte la placa final ofrece el ebook.
+
 ## Preguntas abiertas
 
-- ¿Quién le cambió la memoria por una más cara, y por qué?
+- ¿Quién le cambió la memoria por una más cara, y por qué? (se contesta en la parte 12 o antes)
+- ¿Quién es Cami y qué sabe? (abierta en la 002)
