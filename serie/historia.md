@@ -24,6 +24,8 @@ Final pensado: nadie le robó nada. La memoria distinta se la había cambiado su
 
 2. (002) Ustedes eligieron A (sin votos legibles: Meta bloqueó la lectura, gana A por regla). La placa de video es la misma y todo coincide; la temperatura máxima de ejemplo es 68 °C. Llega un mensaje de "Cami": "¿Y? ¿Anda?". Enseña: modelo exacto en HWiNFO contra el informe, número de serie contra la foto y temperatura tras 10 minutos de juego (libro, "Tus primeros 30 minutos" y "Si igual necesitás un técnico"). Opciones: A le contesta el mensaje, B llama al service. Emociones: alivio y golpe, suspenso. Desde esta parte la placa final ofrece el ebook.
 
+3. (003) Ustedes eligieron A (sin votos legibles: gana A por regla). Lauti le contesta a Cami "anda perfecto"; el disco dice Bueno, pero llega otro mensaje: "La carpeta vieja". Enseña: CrystalDiskInfo en "Bueno", copia hoy si no, regla 3-2-1 y "ningún disco es una copia de seguridad" (libro, inventario y capítulo de discos). Opciones: A abre la carpeta, B hace la copia primero. Emociones: alivio y golpe, suspenso.
+
 ## Preguntas abiertas
 
 - ¿Quién le cambió la memoria por una más cara, y por qué? (se contesta en la parte 12 o antes)
