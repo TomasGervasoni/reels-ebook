@@ -27,6 +27,15 @@ La carpeta `NNN` no se reinicia nunca. Historia = (NNN - 1) // 24 + 1. Parte = (
 - **Historia nueva:** otro título, lugar, personajes, voces y conflicto. Variá el género. Al empezar, anotá en `historia.md` el final ya pensado, para escribir hacia ahí. Las terminadas quedan resumidas en tres renglones.
 - Cada parte se entiende sola: la mayoría la ve sin haber visto la anterior.
 
+## Formato retención (opcional, desde la 004)
+
+Aprobado por Tomás tras ver un tutorial de Ricks Clips; se copia la técnica, nunca sus personajes ni su mundo. Para una serie nueva (Cel Sin Miedo, Town, otras) va desde la primera parte.
+- **Una palabra por vez:** `"palabra": true` en `episodio.json`. Sale grande, con borde negro, en el color del que habla. Sin el campo, sigue el subtítulo de grupo de siempre. Probado en la 002: no tapa caras, carteles ni la placa de A y B (la placa no lleva subtítulos).
+- **Gancho en 2 s:** `gancho.hasta` ≤ 2, y la primera frase ya abre con la rareza o la pregunta, sin presentación.
+- **Cámara al ritmo de la voz:** un plano nuevo por frase, con `desde` atado a `{"linea": n}`; alterná lejos y muy cerca, y en las pausas acercate despacio (`camara.pos` con par `[a, b]`).
+- Antes de usarlo en una serie nueva, `filmar.py CARPETA hoja t1 t2 …` con 8 o 10 instantes de palabras sueltas y mirar que nada quede tapado. Si falla, esa serie sigue con el formato actual.
+- Medir (gratis, YouTube Studio): retención a 3 s y a 30 s, vistas por parte, y clics al link de la bio. Comparar 4 partes con este formato contra las 3 anteriores.
+
 ## El público elige
 
 Cada parte termina con dos caminos, **A y B**, y la siguiente cuenta el que ganó.
