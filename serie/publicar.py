@@ -100,11 +100,23 @@ def main(cola):
     except Exception as e:  # Meta caída o bloqueada: Instagram sale por Buffer (sin votos ni comentarios); Facebook queda afuera
         print(f"::warning::Meta falló, Instagram por Buffer: {e}")
         ig = "buffer:" + buffer("instagram", video, texto, f"{n:03}.mp4", "instagram: { type: reel, shouldShareToFeed: true, isAiGenerated: true }"); opciones = None
+        try: fb = "buffer:" + buffer("facebook", video, texto, f"{n:03}.mp4", "facebook: { type: reel }")
+        except Exception as e2: print(f"::warning::Facebook por Buffer tampoco salió: {e2}")
     if pagina:
         try: fb = facebook(pagina, video, texto)
         except Exception as e: print(f"::warning::salió en Instagram pero no en Facebook: {e}")
     with REGISTRO.open("a", newline="", encoding="utf-8") as f: csv.writer(f).writerow([hoy, f"{n:03}", ig, fb, *(comentar(ig, opciones) if opciones else ("", ""))])
     print("Publicado", n, ig if ig.startswith("buffer:") else api("GET", ig, fields="permalink")["permalink"])
+def solo_facebook(cola, n):
+    """Manda por Buffer a Facebook una parte ya publicada en Instagram que quedó sin Facebook."""
+    n = f"{int(n):03}"
+    with REGISTRO.open(encoding="utf-8") as f: filas = list(csv.DictReader(f))
+    fila = next(x for x in filas if x["carpeta"] == n); assert not fila["facebook"], f"la {n} ya tiene Facebook"
+    c = Path(cola) / n
+    fila["facebook"] = "buffer:" + buffer("facebook", (c / "video.mp4").read_bytes(), (c / "texto.txt").read_text(encoding="utf-8").strip(), f"{n}.mp4", "facebook: { type: reel }")
+    with REGISTRO.open("w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, filas[0].keys()); w.writeheader(); w.writerows(filas)
+    print("Facebook", n, fila["facebook"])
 YT = Path(__file__).with_name("youtube.csv")
 def solo_youtube(cola, n=None):
     """Sube a YouTube la parte más vieja ya publicada en IG que falta, o la N que se pida. Una por corrida."""
@@ -118,4 +130,4 @@ def solo_youtube(cola, n=None):
     with YT.open("a", newline="", encoding="utf-8") as f:
         w = csv.writer(f); nuevo and w.writerow(["carpeta", "fecha", "buffer_post"]); w.writerow([n, datetime.now(ZoneInfo("America/Argentina/Cordoba")).date(), post])
     print("YouTube", n, post)
-if __name__ == "__main__": votos(sys.argv[2]) if sys.argv[1] == "votos" else solo_youtube(sys.argv[2], *sys.argv[3:4]) if sys.argv[1] == "youtube" else main(sys.argv[1])
+if __name__ == "__main__": solo_facebook(*sys.argv[2:4]) if sys.argv[1] == "facebook" else votos(sys.argv[2]) if sys.argv[1] == "votos" else solo_youtube(sys.argv[2], *sys.argv[3:4]) if sys.argv[1] == "youtube" else main(sys.argv[1])
