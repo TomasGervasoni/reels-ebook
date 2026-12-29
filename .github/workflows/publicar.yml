@@ -10,6 +10,9 @@ on:
         description: "Publicar aunque hoy ya haya salido una"
         type: boolean
         default: false
+      facebook:
+        description: "Mandar solo a Facebook (por Buffer) la parte NNN que salió sin Facebook"
+        default: ""
 permissions:
   contents: write
 concurrency: publicar
@@ -30,7 +33,7 @@ jobs:
           META_TOKEN: ${{ secrets.META_TOKEN }}
           BUFFER_TOKEN: ${{ secrets.BUFFER_TOKEN }}
           FORZAR: ${{ inputs.forzar && '1' || '' }}
-        run: python serie/publicar.py /tmp/cola
+        run: python serie/publicar.py ${{ inputs.facebook && format('facebook /tmp/cola {0}', inputs.facebook) || '/tmp/cola' }}
       - if: always()
         run: |
           git config user.name bot
