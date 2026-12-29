@@ -81,7 +81,7 @@ def buffer(servicio, video, texto, nombre, meta):
         if e and e[0]["node"]["status"] == "ready": break
         time.sleep(10)
     desc = json.dumps(texto)
-    d = gql(f'mutation {{ createPost(input: {{ channelId: "{canal}", schedulingType: automatic, mode: shareNow, text: {desc}, assets: [{{ video: {{ id: "{asset}" }} }}]{f', metadata: {{ {meta} }}' if meta else ''} }}) {{ ... on PostActionSuccess {{ post {{ id }} }} ... on MutationError {{ message }} }} }}')["createPost"]
+    d = gql(f'mutation {{ createPost(input: {{ channelId: "{canal}", schedulingType: automatic, mode: shareNow, text: {desc}, assets: [{{ video: {{ id: "{asset}" }} }}]{f", metadata: {{ {meta} }}" if meta else ""} }}) {{ ... on PostActionSuccess {{ post {{ id }} }} ... on MutationError {{ message }} }} }}')["createPost"]
     if "post" not in d: raise RuntimeError(f"Buffer: {d.get('message')}")
     return d["post"]["id"]
 def youtube(video, texto, nombre):
