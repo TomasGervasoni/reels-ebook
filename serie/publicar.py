@@ -1,4 +1,4 @@
-"""Publica la parte que sigue en Instagram, Facebook y YouTube (este si hay BUFFER_TOKEN). Como mucho una por día. Uso: publicar.py CARPETA_CON_NNN | publicar.py votos NNN. Corre en GitHub Actions."""
+"""Publica la parte que sigue en Instagram y en Facebook. YouTube va aparte: publicar.py youtube CARPETA (flujo youtube.yml). Como mucho una por día. Uso: publicar.py CARPETA_CON_NNN | publicar.py votos NNN. Corre en GitHub Actions."""
 import base64, csv, json, os, sys, time
 from datetime import datetime
 from pathlib import Path
@@ -96,12 +96,19 @@ def main(cola):
     opciones = json.loads((c / "episodio.json").read_text(encoding="utf-8")).get("opciones"); pagina, cuenta = cuentas(); ig = instagram(cuenta, video, texto, f"https://raw.githubusercontent.com/{os.environ['GITHUB_REPOSITORY']}/cola/{n:03}/portada.jpg"); fb = ""
     try: fb = facebook(pagina, video, texto)
     except Exception as e: print(f"::warning::salió en Instagram pero no en Facebook: {e}")
-    if os.environ.get("BUFFER_TOKEN"):
-        try: print("YouTube", youtube(video, texto, f"{n:03}.mp4"))
-        except Exception as e: print(f"::warning::no salió en YouTube: {e}")
     with REGISTRO.open("a", newline="", encoding="utf-8") as f: csv.writer(f).writerow([hoy, f"{n:03}", ig, fb, *(comentar(ig, opciones) if opciones else ("", ""))])
     print("Publicado", n, api("GET", ig, fields="permalink")["permalink"])
-def solo_youtube(cola, n):
-    c = Path(cola) / f"{int(n):03}"
-    print("YouTube", youtube((c / "video.mp4").read_bytes(), (c / "texto.txt").read_text(encoding="utf-8").strip(), f"{c.name}.mp4"))
-if __name__ == "__main__": votos(sys.argv[2]) if sys.argv[1] == "votos" else solo_youtube(sys.argv[2], sys.argv[3]) if sys.argv[1] == "youtube" else main(sys.argv[1])
+YT = Path(__file__).with_name("youtube.csv")
+def solo_youtube(cola, n=None):
+    """Sube a YouTube la parte más vieja ya publicada en IG que falta, o la N que se pida. Una por corrida."""
+    hechas = {f["carpeta"] for f in csv.DictReader(YT.open(encoding="utf-8"))} if YT.exists() else set()
+    with REGISTRO.open(encoding="utf-8") as f: pend = [f["carpeta"] for f in csv.DictReader(f) if f["carpeta"] not in hechas]
+    n = f"{int(n):03}" if n else (pend[0] if pend else None)
+    if not n: return print("no hay partes pendientes en YouTube")
+    c = Path(cola) / n
+    post = youtube((c / "video.mp4").read_bytes(), (c / "texto.txt").read_text(encoding="utf-8").strip(), f"{n}.mp4")
+    nuevo = not YT.exists()
+    with YT.open("a", newline="", encoding="utf-8") as f:
+        w = csv.writer(f); nuevo and w.writerow(["carpeta", "fecha", "buffer_post"]); w.writerow([n, datetime.now(ZoneInfo("America/Argentina/Cordoba")).date(), post])
+    print("YouTube", n, post)
+if __name__ == "__main__": votos(sys.argv[2]) if sys.argv[1] == "votos" else solo_youtube(sys.argv[2], *sys.argv[3:4]) if sys.argv[1] == "youtube" else main(sys.argv[1])
