@@ -81,7 +81,7 @@ def buffer(servicio, video, texto, nombre, meta):
         if e and e[0]["node"]["status"] == "ready": break
         time.sleep(10)
     desc = json.dumps(texto)
-    d = gql(f'mutation {{ createPost(input: {{ channelId: "{canal}", schedulingType: automatic, mode: shareNow, text: {desc}, assets: [{{ video: {{ id: "{asset}" }} }}], metadata: {{ {meta} }} }}) {{ ... on PostActionSuccess {{ post {{ id }} }} ... on MutationError {{ message }} }} }}')["createPost"]
+    d = gql(f'mutation {{ createPost(input: {{ channelId: "{canal}", schedulingType: automatic, mode: shareNow, text: {desc}, assets: [{{ video: {{ id: "{asset}" }} }}]{f", metadata: {{ {meta} }}" if meta else ""} }}) {{ ... on PostActionSuccess {{ post {{ id }} }} ... on MutationError {{ message }} }} }}')["createPost"]
     if "post" not in d: raise RuntimeError(f"Buffer: {d.get('message')}")
     return d["post"]["id"]
 def youtube(video, texto, nombre):
@@ -95,25 +95,24 @@ def main(cola):
     if not (c / "video.mp4").exists(): return print(f"::warning::la carpeta {n:03} todavía no está lista")
     texto, video = (c / "texto.txt").read_text(encoding="utf-8").strip(), (c / "video.mp4").read_bytes()
     assert texto and len(texto) <= 2200, "falta el texto o es demasiado largo"
-    opciones = json.loads((c / "episodio.json").read_text(encoding="utf-8")).get("opciones"); pagina = None; fb = ""
+    opciones = json.loads((c / "episodio.json").read_text(encoding="utf-8")).get("opciones"); pagina = None; fb = ""; falla = False
     try: pagina, cuenta = cuentas(); ig = instagram(cuenta, video, texto, f"https://raw.githubusercontent.com/{os.environ['GITHUB_REPOSITORY']}/cola/{n:03}/portada.jpg")
     except Exception as e:  # Meta caída o bloqueada: Instagram sale por Buffer (sin votos ni comentarios); Facebook queda afuera
         print(f"::warning::Meta falló, Instagram por Buffer: {e}")
         ig = "buffer:" + buffer("instagram", video, texto, f"{n:03}.mp4", "instagram: { type: reel, shouldShareToFeed: true, isAiGenerated: true }"); opciones = None
-        try: fb = "buffer:" + buffer("facebook", video, texto, f"{n:03}.mp4", "facebook: { type: reel }")
-        except Exception as e2: print(f"::warning::Facebook por Buffer tampoco salió: {e2}")
     if pagina:
         try: fb = facebook(pagina, video, texto)
-        except Exception as e: print(f"::warning::salió en Instagram pero no en Facebook: {e}")
+        except Exception as e: print(f"::error::salió en Instagram pero no en Facebook (reintentar con la opción facebook): {e}"); falla = True
     with REGISTRO.open("a", newline="", encoding="utf-8") as f: csv.writer(f).writerow([hoy, f"{n:03}", ig, fb, *(comentar(ig, opciones) if opciones else ("", ""))])
     print("Publicado", n, ig if ig.startswith("buffer:") else api("GET", ig, fields="permalink")["permalink"])
+    if falla: sys.exit(1)  # corrida en rojo: GitHub avisa por mail
 def solo_facebook(cola, n):
-    """Manda por Buffer a Facebook una parte ya publicada en Instagram que quedó sin Facebook."""
+    """Reintenta por Meta el Facebook de una parte ya publicada en Instagram que quedó sin Facebook."""
     n = f"{int(n):03}"
     with REGISTRO.open(encoding="utf-8") as f: filas = list(csv.DictReader(f))
     fila = next(x for x in filas if x["carpeta"] == n); assert not fila["facebook"], f"la {n} ya tiene Facebook"
     c = Path(cola) / n
-    fila["facebook"] = "buffer:" + buffer("facebook", (c / "video.mp4").read_bytes(), (c / "texto.txt").read_text(encoding="utf-8").strip(), f"{n}.mp4", "facebook: { type: reel }")
+    fila["facebook"] = facebook(cuentas()[0], (c / "video.mp4").read_bytes(), (c / "texto.txt").read_text(encoding="utf-8").strip())
     with REGISTRO.open("w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, filas[0].keys()); w.writeheader(); w.writerows(filas)
     print("Facebook", n, fila["facebook"])
@@ -130,4 +129,20 @@ def solo_youtube(cola, n=None):
     with YT.open("a", newline="", encoding="utf-8") as f:
         w = csv.writer(f); nuevo and w.writerow(["carpeta", "fecha", "buffer_post"]); w.writerow([n, datetime.now(ZoneInfo("America/Argentina/Cordoba")).date(), post])
     print("YouTube", n, post)
-if __name__ == "__main__": solo_facebook(*sys.argv[2:4]) if sys.argv[1] == "facebook" else votos(sys.argv[2]) if sys.argv[1] == "votos" else solo_youtube(sys.argv[2], *sys.argv[3:4]) if sys.argv[1] == "youtube" else main(sys.argv[1])
+TT = Path(__file__).with_name("tiktok.csv")
+def solo_tiktok(cola, n=None):
+    """Sube a TikTok (por Buffer) la parte más vieja ya publicada en IG que falta: en orden desde la 001, una por día. La API de Buffer no tiene la marca de IA de TikTok."""
+    hoy = str(datetime.now(ZoneInfo("America/Argentina/Cordoba")).date())
+    filas = list(csv.DictReader(TT.open(encoding="utf-8"))) if TT.exists() else []
+    if not n and not os.environ.get("FORZAR") and filas and filas[-1]["fecha"] == hoy: return print("hoy ya salió una en TikTok")
+    hechas = {f["carpeta"] for f in filas}
+    with REGISTRO.open(encoding="utf-8") as f: pend = [f["carpeta"] for f in csv.DictReader(f) if f["carpeta"] not in hechas]
+    n = f"{int(n):03}" if n else (min(pend) if pend else None)
+    if not n: return print("no hay partes pendientes en TikTok")
+    c = Path(cola) / n
+    texto = (c / "texto.txt").read_text(encoding="utf-8").strip() + "\n\nLa serie completa en Instagram @ebokspdfs"
+    post = buffer("tiktok", (c / "video.mp4").read_bytes(), texto, f"{n}.mp4", "")
+    with TT.open("a", newline="", encoding="utf-8") as f:
+        w = csv.writer(f); not filas and w.writerow(["carpeta", "fecha", "buffer_post"]); w.writerow([n, hoy, post])
+    print("TikTok", n, post)
+if __name__ == "__main__": solo_facebook(*sys.argv[2:4]) if sys.argv[1] == "facebook" else votos(sys.argv[2]) if sys.argv[1] == "votos" else solo_youtube(sys.argv[2], *sys.argv[3:4]) if sys.argv[1] == "youtube" else solo_tiktok(sys.argv[2], *sys.argv[3:4]) if sys.argv[1] == "tiktok" else main(sys.argv[1])

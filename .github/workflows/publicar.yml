@@ -11,7 +11,7 @@ on:
         type: boolean
         default: false
       facebook:
-        description: "Mandar solo a Facebook (por Buffer) la parte NNN que salió sin Facebook"
+        description: "Reintentar por Meta solo Facebook de la parte NNN que salió sin Facebook"
         default: ""
 permissions:
   contents: write

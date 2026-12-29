@@ -1,0 +1,36 @@
+name: TikTok
+on:
+  schedule: # 15:30 UTC = 12:30 en Argentina, después de Instagram y Facebook; la segunda pasada cubre una corrida salteada
+    - cron: "30 15 * * *"
+    - cron: "30 16 * * *"
+  workflow_dispatch:
+    inputs:
+      parte: {description: "Número de carpeta (vacío: la más vieja que falta)", required: false}
+      forzar: {description: "Subir aunque hoy ya haya salido una", type: boolean, default: false}
+permissions:
+  contents: write
+concurrency: tiktok
+jobs:
+  tiktok:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+      - run: |
+          pip install -q requests
+          mkdir -p /tmp/cola && git fetch -q --depth 1 origin cola && git archive FETCH_HEAD | tar -x -C /tmp/cola
+      - env:
+          BUFFER_TOKEN: ${{ secrets.BUFFER_TOKEN }}
+          PARTE: ${{ inputs.parte }}
+          FORZAR: ${{ inputs.forzar && '1' || '' }}
+        run: python serie/publicar.py tiktok /tmp/cola $PARTE # si falla, la corrida sale en rojo y GitHub avisa por mail
+      - if: success()
+        run: |
+          git config user.name bot
+          git config user.email bot@users.noreply.github.com
+          git add serie/tiktok.csv
+          git diff --cached --quiet && exit 0
+          git commit -qm "Subida una parte a TikTok"
+          git pull -q --rebase --autostash && git push -q
