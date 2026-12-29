@@ -41,7 +41,7 @@ Cada parte termina con dos caminos, **A y B**, y la siguiente cuenta el que gan�
 
 ## Ofrecer el ebook en el video (desde la parte 002)
 
-El video **cierra** invitando a comprar: una frase del narrador y un cartel de máximo 3 s al final, después de la placa de A y B, con «Que nadie más toque tu PC, en el link de la bio» (en YouTube, en el perfil del canal). No tapa las opciones. Sin urgencia inventada, sin descuentos ni testimonios. La 001 ya salió sin esto: ahí el pedido va solo en el texto. Precio: el de la página de venta, verificado antes de nombrarlo.
+El video **cierra** invitando a comprar. Dos piezas: la última frase del narrador, justo antes de la placa ("Y si querés revisar la tuya, el ebook está en el link de la bio"), y en `episodio.json` el campo `venta: ["Que nadie más toque tu PC", "El ebook, en el link de la bio"]`, que se dibuja al pie de la placa de A y B sin taparla. Sin urgencia inventada, sin descuentos ni testimonios. En YouTube, "link de la bio" se dice "link del perfil del canal" en la descripción. Precio: el de la página de venta, verificado antes de nombrarlo.
 
 ## Por qué se queda, lo guarda y vuelve
 
