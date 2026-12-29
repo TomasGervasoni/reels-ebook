@@ -5,6 +5,11 @@ on:
     - cron: "24 16 * * *"
     - cron: "54 17 * * *"
   workflow_dispatch:
+    inputs:
+      forzar:
+        description: "Publicar aunque hoy ya haya salido una"
+        type: boolean
+        default: false
 permissions:
   contents: write
 concurrency: publicar
@@ -24,6 +29,7 @@ jobs:
       - env:
           META_TOKEN: ${{ secrets.META_TOKEN }}
           BUFFER_TOKEN: ${{ secrets.BUFFER_TOKEN }}
+          FORZAR: ${{ inputs.forzar && '1' || '' }}
         run: python serie/publicar.py /tmp/cola
       - if: always()
         run: |

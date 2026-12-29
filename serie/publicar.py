@@ -87,7 +87,7 @@ def youtube(video, texto, nombre):
     return d["post"]["id"]
 def main(cola):
     with REGISTRO.open(encoding="utf-8") as f: filas = list(csv.DictReader(f))
-    hoy = str(datetime.now(ZoneInfo("America/Argentina/Cordoba")).date()); n = siguiente(filas, hoy)
+    hoy = str(datetime.now(ZoneInfo("America/Argentina/Cordoba")).date()); n = siguiente(filas, "" if os.environ.get("FORZAR") else hoy)
     if n is None: return print("hoy ya salió una")
     c = Path(cola) / f"{n:03}"
     if not (c / "video.mp4").exists(): return print(f"::warning::la carpeta {n:03} todavía no está lista")
