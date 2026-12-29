@@ -26,6 +26,8 @@ Final pensado: nadie le robó nada. La memoria distinta se la había cambiado su
 
 3. (003) Ustedes eligieron A (sin votos legibles: gana A por regla). Lauti le contesta a Cami "anda perfecto"; el disco dice Bueno, pero llega otro mensaje: "La carpeta vieja". Enseña: CrystalDiskInfo en "Bueno", copia hoy si no, regla 3-2-1 y "ningún disco es una copia de seguridad" (libro, inventario y capítulo de discos). Opciones: A abre la carpeta, B hace la copia primero. Emociones: alivio y golpe, suspenso.
 
+4. (004) Ustedes eligieron A (votos de la 003: A 0, B 0, gana A por regla). Lauti abre la carpeta: hay un solo archivo, un presupuesto; Cami escribe "Abrilo, Lauti". Enseña: presupuesto por escrito, constancia de lo que dejás y nunca entregar la contraseña del correo (libro, "Antes de entregarla"). Opciones: A abre el archivo, B le pregunta a Cami. Emociones: nervios y necesidad de saber. Primera con formato de una palabra por vez e invitación a ver la parte 1 en el perfil.
+
 ## Preguntas abiertas
 
 - ¿Quién le cambió la memoria por una más cara, y por qué? (se contesta en la parte 12 o antes)

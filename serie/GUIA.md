@@ -37,6 +37,10 @@ Aprobado por Tomás tras ver un tutorial de Ricks Clips; se copia la técnica, n
 - Antes de usarlo en una serie nueva, `filmar.py CARPETA hoja t1 t2 …` con 8 o 10 instantes de palabras sueltas y mirar que nada quede tapado. Si falla, esa serie sigue con el formato actual.
 - Medir (gratis, YouTube Studio): retención a 3 s y a 30 s, vistas por parte, y clics al link de la bio. Comparar 4 partes con este formato contra las 3 anteriores.
 
+## Invitar a quien llega nuevo (desde la 004)
+
+Cada parte, en la segunda frase del narrador y sin presentar nada más: «Si recién llegás, la parte uno está en el perfil.» (en el video, `desde` línea 1 con cartel `["PARTE 1","EN EL PERFIL"]`). En el texto de la publicación, una línea 👀 que manda a la parte 1 del perfil. El cierre sigue siendo el ebook en la bio y la votación A/B. Al pasar a una historia nueva, la frase pasa a decir «la parte uno de esta historia».
+
 ## El público elige
 
 Cada parte termina con dos caminos, **A y B**, y la siguiente cuenta el que ganó.
