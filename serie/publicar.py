@@ -45,7 +45,7 @@ def instagram(cuenta, video, texto, tapa):
         except RuntimeError as e:
             print(f"::warning::intento {intento + 1}: {e}")
             if intento == 3: raise
-            time.sleep(30)
+            time.sleep((90, 180, 300)[intento])  # espaciado: un fallo pasajero de Meta suele ceder en minutos
     for _ in range(40):
         estado = api("GET", cont, fields="status_code")["status_code"]
         if estado == "FINISHED": break
