@@ -1,0 +1,19 @@
+::warning::gemini-3.5-flash-lite: 503: {
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+    "status": "UNAVAILABLE"
+  }
+}
+
+::warning::gemini-3.5-flash-lite: 503: {
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+    "status": "UNAVAILABLE"
+  }
+}
+
+gemini-3.5-flash-lite tokens {"promptTokenCount": 14861, "candidatesTokenCount": 6168, "totalTokenCount": 21029}
+gemini-3.5-flash-lite intento 3 errores: ninguno
+guion de gemini-3.5-flash-lite

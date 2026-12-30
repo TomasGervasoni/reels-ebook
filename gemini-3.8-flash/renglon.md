@@ -1,0 +1,1 @@
+5. (005) Va la A por regla (empate 0 a 0 en la 004). Lauti abre el archivo: es un presupuesto de ayer pagado por Camila por una memoria de 32 GB. Enseña: MemTest86 desde pendrive, cero errores y verificar garantía ante fallas (libro, capítulo de memorias). Opciones: A revisa quién lo pagó, B llama a Cami ahora. Emociones: angustia y suspenso.

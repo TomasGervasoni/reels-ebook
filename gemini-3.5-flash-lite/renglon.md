@@ -1,0 +1,1 @@
+5. (005) El archivo abierto revela un presupuesto con fecha oculta. Elección de A: abrió el archivo (ganó A por regla). Enseña HWiNFO, temperaturas y repuestos. Opciones: A revisa el historial, B llama al service. Emociones: suspenso y nervios. (Libro: capítulo de diagnóstico y componentes).
