@@ -1,0 +1,4 @@
+- MemTest86 arranca desde un pendrive y prueba la memoria: tiene que dar cero errores.
+- Cinebench 10 minutos exige el procesador: la temperatura tiene que quedar por debajo de 95 °C.
+- FurMark de 10 a 15 minutos exige la placa de video: por debajo de 85 °C.
+- HWiNFO abierto muestra las temperaturas mientras corren las pruebas.

@@ -3,27 +3,26 @@ on:
   workflow_dispatch:
     inputs:
       episodio:
-        description: "El episodio.json completo"
+        description: "Prueba"
         required: true
 permissions:
   contents: write
-concurrency: voces
 jobs:
-  voces:
+  prueba:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v6
       - run: pip install -q requests
       - env:
-          EPISODIO: ${{ inputs.episodio }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: |
-          printf '%s' "$EPISODIO" > /tmp/e.json
-          python serie/voces.py /tmp/e.json /tmp/sale
-      - env:
           TOKEN: ${{ github.token }}
         run: |
-          cd /tmp/sale && git init -q -b voces && git add -A
-          git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm "Voces"
-          git push -qf "https://x-access-token:$TOKEN@github.com/$GITHUB_REPOSITORY" voces
+          mkdir -p /tmp/sale
+          for m in gemini-3.8-flash gemini-3.5-flash-lite; do
+            python serie/guion.py 005 "A 0, B 0: empate, nadie votó, va la A por regla. No digas que el público eligió." serie/datos-prueba.md $m 2>&1 | tee /tmp/sale/$m.log || true
+            [ -d serie/episodios/005 ] && mv serie/episodios/005 /tmp/sale/$m || true
+          done
+          cd /tmp/sale && git init -q -b claude/gemini-salida && git add -A
+          git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm "Prueba de guion con Gemini"
+          git push -qf "https://x-access-token:$TOKEN@github.com/$GITHUB_REPOSITORY" claude/gemini-salida
