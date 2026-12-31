@@ -1,17 +1,17 @@
 NADIE TOCA MI PC | Parte 6 🖥️
 
-La memoria nueva de Lauti tiene un error. Uno solo. Y cuando saca el módulo, atrás hay una letra escrita a mano: la C. ¿Es de Cami o de alguien más?
+Hoy la PC de Lauti se reinició sola en plena prueba. Y Cami escribe: "Se reinició, ¿no?". ¿Cómo lo supo?
 
 👀 ¿Recién llegás? La parte 1 está en el perfil: entrá y buscá la que dice "Parte 1".
 
-📌 Guardalo para el día de la pantalla azul. Si MemTest86 marca un error, aunque sea uno:
-1️⃣ Apagá el XMP (o EXPO) en la BIOS y repetí la prueba
-2️⃣ Con la PC apagada y desenchufada, probá un módulo por vez
-3️⃣ No la des por lista hasta ver cero errores
+📌 Guardalo para saber por dónde empezar:
+1️⃣ Reinicio seco bajo carga: fuente o conector de energía
+2️⃣ Pantalla azul al azar: memoria; probá sin XMP o EXPO
+3️⃣ Rayas o puntitos en pantalla: placa de video o su temperatura
 
 ¿Qué hace ahora? Dale like ❤️ a tu opción en los comentarios de Instagram:
-🅰️ Le pregunta si fue ella
-🅱️ Saca el otro módulo
+🅰️ Revisa los conectores
+🅱️ Prueba sin XMP
 
 Mañana, la parte 7. Seguinos para no perdértela.
 
@@ -19,4 +19,4 @@ Mañana, la parte 7. Seguinos para no perdértela.
 
 Historia de ficción. Animación y voz hechas con herramientas de IA.
 
-#PCGamer #ArmadoDePC #ReparacionDePC #MemoriaRAM #Hardware #SerieAnimada #Suspenso
+#PCGamer #ArmadoDePC #ReparacionDePC #Hardware #Gamer #SerieAnimada #Suspenso

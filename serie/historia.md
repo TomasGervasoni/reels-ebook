@@ -30,10 +30,9 @@ Final pensado: nadie le robó nada. La memoria distinta se la había cambiado su
 
 5. (005) Hoy: Lauti abre el archivo (votos de la 004: A 0, B 0, gana A por regla; no se dice que el público eligió). No es un presupuesto sino una lista de pruebas; Cami escribe "¿Y las pruebas?". Enseña: MemTest86 sin errores, Cinebench 10 min bajo 95 °C, FurMark 10 a 15 min bajo 85 °C (libro, cap. "Probar que quedó bien"). Opciones: A hace las pruebas, B revisa la PC por dentro. Emociones: nervios y necesidad de saber.
 
-6. (006) Lauti hace las pruebas (votos de la 005: A 0, B 0, gana A por regla; no se dice que el público eligió). MemTest86 da un error; sin XMP, cero. Al sacar un módulo aparece atrás una letra a mano: "C". Enseña: un solo error ya importa, repetir sin XMP o EXPO, probar módulo por módulo, desenchufada (libro, "Probar que quedó bien"). Opciones: A le pregunta si fue ella, B saca el otro módulo. Emociones: angustia y suspenso, con alivio en el medio.
+6. (006) Hoy: la PC de Lauti se reinicia sola en plena prueba (votos de la 005: A 0, B 0, gana A por regla; no se dice que el público eligió). Cami escribe "Se reinició, ¿no?" y sabía que iba a pasar. Enseña: reinicio seco bajo carga (fuente o conector), pantalla azul al azar (memoria, probar sin XMP o EXPO), rayas en pantalla (placa de video o su temperatura) (libro, "Qué significa cada síntoma"). Opciones: A revisa los conectores, B prueba sin XMP. Emociones: miedo y necesidad de saber.
 
 ## Preguntas abiertas
 
 - ¿Quién le cambió la memoria por una más cara, y por qué? (se contesta en la parte 12 o antes)
 - ¿Quién es Cami y qué sabe? (abierta en la 002)
-- ¿De quién es la letra C escrita atrás de la memoria? Es de Cami, la hermana (abierta en la 006, se contesta en la 12 o antes, junto con la primera)
