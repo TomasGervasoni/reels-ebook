@@ -1,0 +1,1505 @@
+{
+ "titulo": "NADIE TOCA MI PC",
+ "numero": 6,
+ "claro": true,
+ "acento": "#ff8a3d",
+ "placa": "#0b6b4b",
+ "colores": {
+  "n": "#ffb454"
+ },
+ "gemini": {
+  "n": "Sadachbia"
+ },
+ "direccion": "Un solo narrador argentino, acento rioplatense. narrador joven con mucha energía y ritmo rápido, cómplice, le habla directo a quien mira. Empieza preocupado y en secreto, acelera con los tres consejos, respira aliviado y termina en misterio.",
+ "cortes": [
+  {
+   "dice": [
+    "n",
+    "narrador joven con mucha energía y ritmo rápido, cómplice, le habla directo a quien mira. alarmado, en secreto",
+    "La memoria nueva de Lauti tiene un error."
+   ],
+   "pausa": 0.1
+  },
+  {
+   "dice": [
+    "n",
+    "narrador joven con mucha energía y ritmo rápido, cómplice, le habla directo a quien mira. claro, rápido",
+    "Si recién llegás, la parte uno está en el perfil."
+   ],
+   "pausa": 0.15
+  },
+  {
+   "dice": [
+    "n",
+    "narrador joven con mucha energía y ritmo rápido, cómplice, le habla directo a quien mira. preocupado, serio",
+    "¿Uno solo? En la memoria, uno solo ya importa."
+   ],
+   "pausa": 0.15
+  },
+  {
+   "dice": [
+    "n",
+    "narrador joven con mucha energía y ritmo rápido, cómplice, le habla directo a quien mira. claro, rápido",
+    "Uno: apagá el XMP y repetí MemTest86."
+   ],
+   "pausa": 0.15
+  },
+  {
+   "dice": [
+    "n",
+    "narrador joven con mucha energía y ritmo rápido, cómplice, le habla directo a quien mira. claro, consejo de amigo",
+    "Dos: sin corriente, probá un módulo por vez."
+   ],
+   "pausa": 0.12
+  },
+  {
+   "dice": [
+    "n",
+    "narrador joven con mucha energía y ritmo rápido, cómplice, le habla directo a quien mira. firme, rápido",
+    "Tres: no la des por lista hasta ver cero errores."
+   ],
+   "pausa": 0.12
+  },
+  {
+   "dice": [
+    "n",
+    "narrador joven con mucha energía y ritmo rápido, cómplice, le habla directo a quien mira. cómplice",
+    "Guardate esto para el día de la pantalla azul."
+   ],
+   "pausa": 0.2
+  },
+  {
+   "dice": [
+    "n",
+    "narrador joven con mucha energía y ritmo rápido, cómplice, le habla directo a quien mira. aliviado, respira",
+    "Sin XMP: cero errores. Lauti respira."
+   ],
+   "pausa": 0.2
+  },
+  {
+   "dice": [
+    "n",
+    "narrador joven con mucha energía y ritmo rápido, cómplice, le habla directo a quien mira. de golpe, baja la voz",
+    "Pero saca un módulo... y atrás hay algo escrito."
+   ],
+   "pausa": 0.3
+  },
+  {
+   "dice": [
+    "n",
+    "narrador joven con mucha energía y ritmo rápido, cómplice, le habla directo a quien mira. misterioso, muy bajito",
+    "A mano. Una sola letra: la C."
+   ],
+   "pausa": 0.3
+  },
+  {
+   "dice": [
+    "n",
+    "narrador joven con mucha energía y ritmo rápido, cómplice, le habla directo a quien mira. con la voz tensa, intrigado",
+    "¿La C de Cami... o de alguien más?"
+   ],
+   "pausa": 0.25
+  },
+  {
+   "dice": [
+    "n",
+    "narrador joven con mucha energía y ritmo rápido, cómplice, le habla directo a quien mira. desafiante",
+    "¿Qué hace Lauti ahora? Elegís vos."
+   ],
+   "pausa": 0.25
+  },
+  {
+   "dice": [
+    "n",
+    "narrador joven con mucha energía y ritmo rápido, cómplice, le habla directo a quien mira. cálido, invitando, sin apuro",
+    "Todo esto, paso a paso, está en el ebook: link de la bio."
+   ],
+   "pausa": 0.3
+  }
+ ],
+ "gancho": {
+  "arriba": "La memoria nueva",
+  "abajo": "tiene un error",
+  "hasta": 1.9
+ },
+ "pregunta": "¿Qué hace Lauti ahora?",
+ "cola": 0.5,
+ "lluvia": [
+  [
+   0,
+   0
+  ]
+ ],
+ "tension": [
+  [
+   0,
+   0.06
+  ],
+  [
+   {
+    "linea": 3,
+    "mas": 0
+   },
+   0.04
+  ],
+  [
+   {
+    "linea": 7,
+    "mas": 0
+   },
+   0
+  ],
+  [
+   {
+    "linea": 8,
+    "mas": -0.1
+   },
+   0.1
+  ],
+  [
+   {
+    "linea": 9,
+    "mas": 0
+   },
+   0.12
+  ],
+  [
+   {
+    "linea": 10,
+    "mas": 0
+   },
+   0.14
+  ],
+  [
+   {
+    "linea": 11,
+    "mas": 0.8,
+    "fin": true
+   },
+   0.12
+  ]
+ ],
+ "ritmo": {
+  "bpm": 112,
+  "vol": 0.55
+ },
+ "planos": [
+  {
+   "desde": 0,
+   "set": "banco",
+   "luz": {
+    "amb": 0.75,
+    "sol": 0.5,
+    "calida": 3.2
+   },
+   "pc": {
+    "prendida": 1
+   },
+   "camara": {
+    "pos": [
+     0.85,
+     0.9,
+     1.9
+    ],
+    "mira": [
+     0.98,
+     0.72,
+     -0.4
+    ],
+    "fov": [
+     44,
+     40
+    ]
+   },
+   "pantalla": {
+    "lineas": [
+     "1",
+     "ERROR"
+    ],
+    "fondo": "#b3200e"
+   },
+   "golpe": 0.03
+  },
+  {
+   "desde": {
+    "linea": 0,
+    "mas": -0.05,
+    "palabra": 5
+   },
+   "set": "banco",
+   "luz": {
+    "amb": 0.75,
+    "sol": 0.5,
+    "calida": 3.2
+   },
+   "pc": {
+    "prendida": 1
+   },
+   "camara": {
+    "pos": [
+     [
+      0.2,
+      1.3,
+      0.9
+     ],
+     [
+      0.24,
+      1.28,
+      0.55
+     ]
+    ],
+    "mira": [
+     0.36,
+     1.26,
+     -1.3
+    ],
+    "fov": 34
+   },
+   "actores": {
+    "yo": {
+     "pos": [
+      0.38,
+      -0.3,
+      -1.3
+     ],
+     "giro": -14,
+     "ceja": 0.6,
+     "miedo": 0.4,
+     "ox": [
+      0.8,
+      -1
+     ],
+     "hy": [
+      0.1,
+      -0.3
+     ],
+     "inc": 0.06
+    }
+   }
+  },
+  {
+   "desde": {
+    "linea": 1,
+    "mas": -0.1
+   },
+   "set": "banco",
+   "luz": {
+    "amb": 0.75,
+    "sol": 0.5,
+    "calida": 3.2
+   },
+   "pc": {
+    "prendida": 1
+   },
+   "camara": {
+    "pos": [
+     [
+      -0.1,
+      0.95,
+      1.9
+     ],
+     [
+      -0.1,
+      0.78,
+      1.4
+     ]
+    ],
+    "mira": [
+     [
+      -0.1,
+      0.6,
+      0.1
+     ],
+     [
+      -0.1,
+      0.55,
+      0.1
+     ]
+    ],
+    "fov": [
+     36,
+     32
+    ]
+   },
+   "piezas": {}
+  },
+  {
+   "desde": {
+    "linea": 1,
+    "mas": -0.05,
+    "palabra": 5
+   },
+   "set": "banco",
+   "luz": {
+    "amb": 0.75,
+    "sol": 0.5,
+    "calida": 3.2
+   },
+   "pc": {
+    "prendida": 1
+   },
+   "camara": {
+    "pos": [
+     0.85,
+     0.9,
+     1.9
+    ],
+    "mira": [
+     0.98,
+     0.72,
+     -0.4
+    ],
+    "fov": [
+     44,
+     40
+    ]
+   },
+   "pantalla": {
+    "lineas": [
+     "PARTE 1",
+     "EN EL PERFIL"
+    ],
+    "fondo": "#0b6b4b"
+   }
+  },
+  {
+   "desde": {
+    "linea": 2,
+    "mas": -0.1
+   },
+   "set": "banco",
+   "luz": {
+    "amb": 0.75,
+    "sol": 0.5,
+    "calida": 3.2
+   },
+   "pc": {
+    "prendida": 1
+   },
+   "camara": {
+    "pos": [
+     [
+      0.32,
+      1.28,
+      0.15
+     ],
+     [
+      0.34,
+      1.27,
+      -0.15
+     ]
+    ],
+    "mira": [
+     0.38,
+     1.25,
+     -1.3
+    ],
+    "fov": [
+     34,
+     30
+    ],
+    "pulso": 1.6
+   },
+   "actores": {
+    "yo": {
+     "pos": [
+      0.38,
+      -0.3,
+      -1.3
+     ],
+     "giro": -2,
+     "miedo": [
+      0.2,
+      0.6
+     ],
+     "ceja": 0.6,
+     "ox": [
+      -0.6,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "desde": {
+    "linea": 2,
+    "mas": -0.05,
+    "palabra": 2
+   },
+   "set": "banco",
+   "luz": {
+    "amb": 0.75,
+    "sol": 0.5,
+    "calida": 3.2
+   },
+   "pc": {
+    "prendida": 0.3
+   },
+   "camara": {
+    "pos": [
+     [
+      0.4,
+      1.05,
+      1.5
+     ],
+     [
+      0.12,
+      0.92,
+      0.7
+     ]
+    ],
+    "mira": [
+     -0.17,
+     0.8,
+     -0.1
+    ],
+    "fov": [
+     36,
+     32
+    ]
+   },
+   "piezas": {
+    "ram2": {
+     "alerta": true
+    }
+   }
+  },
+  {
+   "desde": {
+    "linea": 3,
+    "mas": -0.1
+   },
+   "set": "banco",
+   "luz": {
+    "amb": 0.75,
+    "sol": 0.5,
+    "calida": 3.2
+   },
+   "pc": {
+    "prendida": 1
+   },
+   "camara": {
+    "pos": [
+     [
+      0.65,
+      1,
+      2.2
+     ],
+     [
+      0.78,
+      0.95,
+      2
+     ]
+    ],
+    "mira": [
+     0.95,
+     0.68,
+     -0.4
+    ],
+    "fov": 43
+   },
+   "pantalla": {
+    "lineas": [
+     "XMP",
+     "APAGADO"
+    ],
+    "fondo": "#0b6b4b"
+   }
+  },
+  {
+   "desde": {
+    "linea": 3,
+    "mas": -0.05,
+    "palabra": 4
+   },
+   "set": "banco",
+   "luz": {
+    "amb": 0.75,
+    "sol": 0.5,
+    "calida": 3.2
+   },
+   "pc": {
+    "prendida": 1
+   },
+   "camara": {
+    "pos": [
+     0.85,
+     0.9,
+     1.9
+    ],
+    "mira": [
+     0.98,
+     0.72,
+     -0.4
+    ],
+    "fov": [
+     44,
+     40
+    ]
+   },
+   "pantalla": {
+    "lineas": [
+     "MEMTEST86",
+     "DE NUEVO"
+    ],
+    "fondo": "#c2410c"
+   }
+  },
+  {
+   "desde": {
+    "linea": 4,
+    "mas": -0.1
+   },
+   "set": "banco",
+   "luz": {
+    "amb": 1.2,
+    "sol": 1.4,
+    "calida": 3
+   },
+   "pc": {
+    "prendida": 0
+   },
+   "camara": {
+    "pos": [
+     [
+      -0.75,
+      1.75,
+      1.15
+     ],
+     [
+      -0.68,
+      1.7,
+      1.05
+     ]
+    ],
+    "mira": [
+     0.08,
+     1.17,
+     0.12
+    ],
+    "fov": 38
+   },
+   "piezas": {
+    "mano": {
+     "ver": true,
+     "pos": [
+      [
+       0.14,
+       1.45,
+       0.5
+      ],
+      [
+       0.1,
+       1.265,
+       0.3
+      ]
+     ],
+     "giro": [
+      -28,
+      0,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "desde": {
+    "linea": 4,
+    "mas": -0.05,
+    "palabra": 3
+   },
+   "set": "banco",
+   "luz": {
+    "amb": 1.2,
+    "sol": 1.4,
+    "calida": 3
+   },
+   "pc": {
+    "prendida": 0
+   },
+   "camara": {
+    "pos": [
+     [
+      -0.13,
+      0.97,
+      2.1
+     ],
+     [
+      -0.13,
+      0.95,
+      1.8
+     ]
+    ],
+    "mira": [
+     -0.13,
+     0.91,
+     0.5
+    ],
+    "fov": 34
+   },
+   "piezas": {
+    "ram2": {
+     "giro": [
+      0,
+      -90,
+      -90
+     ],
+     "pos": [
+      [
+       0,
+       0,
+       0.05
+      ],
+      [
+       0.05,
+       0.3,
+       0.62
+      ]
+     ],
+     "etiqueta": "MÓDULO 1",
+     "tono": "#0b8a5c"
+    },
+    "ram4": {
+     "giro": [
+      0,
+      -90,
+      -90
+     ],
+     "pos": [
+      [
+       0.4,
+       -0.02,
+       0.62
+      ],
+      [
+       -0.045,
+       0.06,
+       0.62
+      ]
+     ],
+     "etiqueta": "MÓDULO 2",
+     "tono": "#c2410c"
+    }
+   },
+   "dura": 0.6
+  },
+  {
+   "desde": {
+    "linea": 5,
+    "mas": -0.1
+   },
+   "set": "banco",
+   "luz": {
+    "amb": 1.2,
+    "sol": 1.4,
+    "calida": 3
+   },
+   "pc": {
+    "prendida": 1
+   },
+   "camara": {
+    "pos": [
+     [
+      0.3,
+      1.3,
+      0.45
+     ],
+     [
+      0.32,
+      1.29,
+      0.2
+     ]
+    ],
+    "mira": [
+     0.38,
+     1.25,
+     -1.3
+    ],
+    "fov": 32
+   },
+   "actores": {
+    "yo": {
+     "pos": [
+      0.38,
+      -0.3,
+      -1.3
+     ],
+     "giro": -2,
+     "ceja": 0.5,
+     "sonrisa": 0.3,
+     "hx": [
+      0,
+      0.08
+     ],
+     "mano": -1.6,
+     "codo": 1.1
+    }
+   }
+  },
+  {
+   "desde": {
+    "linea": 5,
+    "mas": -0.05,
+    "palabra": 7
+   },
+   "set": "banco",
+   "luz": {
+    "amb": 0.75,
+    "sol": 0.5,
+    "calida": 3.2
+   },
+   "pc": {
+    "prendida": 1
+   },
+   "camara": {
+    "pos": [
+     0.85,
+     0.9,
+     1.9
+    ],
+    "mira": [
+     0.98,
+     0.72,
+     -0.4
+    ],
+    "fov": [
+     44,
+     40
+    ]
+   },
+   "pantalla": {
+    "lineas": [
+     "0",
+     "ERRORES"
+    ],
+    "fondo": "#0b6b4b"
+   }
+  },
+  {
+   "desde": {
+    "linea": 6,
+    "mas": -0.1
+   },
+   "set": "banco",
+   "luz": {
+    "amb": 0.75,
+    "sol": 0.5,
+    "calida": 3.2
+   },
+   "pc": {
+    "prendida": 1
+   },
+   "camara": {
+    "pos": [
+     [
+      0.65,
+      1,
+      2.2
+     ],
+     [
+      0.78,
+      0.95,
+      2
+     ]
+    ],
+    "mira": [
+     0.95,
+     0.68,
+     -0.4
+    ],
+    "fov": 43
+   },
+   "pantalla": {
+    "lineas": [
+     "PANTALLA",
+     "AZUL"
+    ],
+    "fondo": "#1d4ed8"
+   }
+  },
+  {
+   "desde": {
+    "linea": 7,
+    "mas": -0.1
+   },
+   "set": "banco",
+   "luz": {
+    "amb": 0.75,
+    "sol": 0.5,
+    "calida": 3.2
+   },
+   "pc": {
+    "prendida": 1
+   },
+   "camara": {
+    "pos": [
+     0.85,
+     0.9,
+     1.9
+    ],
+    "mira": [
+     0.98,
+     0.72,
+     -0.4
+    ],
+    "fov": [
+     44,
+     40
+    ]
+   },
+   "pantalla": {
+    "lineas": [
+     "0",
+     "ERRORES"
+    ],
+    "fondo": "#0b6b4b"
+   }
+  },
+  {
+   "desde": {
+    "linea": 7,
+    "mas": -0.05,
+    "palabra": 4
+   },
+   "set": "banco",
+   "luz": {
+    "amb": 1.2,
+    "sol": 1.4,
+    "calida": 3
+   },
+   "pc": {
+    "prendida": 1
+   },
+   "camara": {
+    "pos": [
+     [
+      0.2,
+      1.3,
+      0.9
+     ],
+     [
+      0.24,
+      1.28,
+      0.55
+     ]
+    ],
+    "mira": [
+     0.36,
+     1.26,
+     -1.3
+    ],
+    "fov": 34
+   },
+   "actores": {
+    "yo": {
+     "pos": [
+      0.38,
+      -0.3,
+      -1.3
+     ],
+     "giro": -14,
+     "sonrisa": 1,
+     "ceja": 0.3,
+     "parpado": [
+      0.6,
+      0.1
+     ],
+     "inc": 0.04
+    }
+   }
+  },
+  {
+   "desde": {
+    "linea": 8,
+    "mas": -0.1
+   },
+   "set": "banco",
+   "luz": {
+    "amb": 0.75,
+    "sol": 0.5,
+    "calida": 3.2
+   },
+   "pc": {
+    "prendida": 0
+   },
+   "camara": {
+    "pos": [
+     [
+      -0.13,
+      0.97,
+      2.1
+     ],
+     [
+      -0.13,
+      0.95,
+      1.8
+     ]
+    ],
+    "mira": [
+     -0.13,
+     0.91,
+     0.5
+    ],
+    "fov": 34
+   },
+   "piezas": {
+    "ram2": {
+     "giro": [
+      0,
+      90,
+      -90
+     ],
+     "pos": [
+      [
+       0,
+       0,
+       0.05
+      ],
+      [
+       0.05,
+       0.12,
+       0.62
+      ]
+     ]
+    }
+   },
+   "dura": 0.8
+  },
+  {
+   "desde": {
+    "linea": 8,
+    "mas": -0.05,
+    "palabra": 4
+   },
+   "set": "banco",
+   "luz": {
+    "amb": 0.75,
+    "sol": 0.5,
+    "calida": 3.2
+   },
+   "pc": {
+    "prendida": 0
+   },
+   "camara": {
+    "pos": [
+     [
+      -0.13,
+      0.97,
+      2.0
+     ],
+     [
+      -0.13,
+      0.95,
+      1.6
+     ]
+    ],
+    "mira": [
+     -0.13,
+     0.91,
+     0.5
+    ],
+    "fov": 34
+   },
+   "piezas": {
+    "ram2": {
+     "giro": [
+      [
+       0,
+       90,
+       -90
+      ],
+      [
+       0,
+       -90,
+       -90
+      ]
+     ],
+     "pos": [
+      0.05,
+      0.12,
+      0.62
+     ],
+     "etiqueta": "C"
+    }
+   },
+   "dura": 1.2
+  },
+  {
+   "desde": {
+    "linea": 9,
+    "mas": -0.1
+   },
+   "set": "banco",
+   "luz": {
+    "amb": 0.75,
+    "sol": 0.5,
+    "calida": 3.2
+   },
+   "pc": {
+    "prendida": 1
+   },
+   "camara": {
+    "pos": [
+     [
+      0.32,
+      1.28,
+      0.15
+     ],
+     [
+      0.34,
+      1.27,
+      -0.15
+     ]
+    ],
+    "mira": [
+     0.38,
+     1.25,
+     -1.3
+    ],
+    "fov": [
+     34,
+     30
+    ],
+    "pulso": 1.6
+   },
+   "actores": {
+    "yo": {
+     "pos": [
+      0.38,
+      -0.3,
+      -1.3
+     ],
+     "giro": -2,
+     "miedo": [
+      0.3,
+      0.8
+     ],
+     "ceja": 0.7,
+     "ox": [
+      -0.5,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "desde": {
+    "linea": 9,
+    "mas": -0.05,
+    "palabra": 2
+   },
+   "set": "banco",
+   "luz": {
+    "amb": 0.75,
+    "sol": 0.5,
+    "calida": 3.2
+   },
+   "pc": {
+    "prendida": 0
+   },
+   "camara": {
+    "pos": [
+     [
+      -0.13,
+      0.95,
+      1.7
+     ],
+     [
+      -0.13,
+      0.94,
+      1.3
+     ]
+    ],
+    "mira": [
+     -0.13,
+     0.91,
+     0.5
+    ],
+    "fov": [
+     32,
+     30
+    ]
+   },
+   "piezas": {
+    "ram2": {
+     "giro": [
+      0,
+      -90,
+      -90
+     ],
+     "pos": [
+      0.05,
+      0.12,
+      0.62
+     ],
+     "etiqueta": "C"
+    }
+   },
+   "golpe": 0.03
+  },
+  {
+   "desde": {
+    "linea": 10,
+    "mas": -0.1
+   },
+   "set": "banco",
+   "luz": {
+    "amb": 0.75,
+    "sol": 0.5,
+    "calida": 3.2
+   },
+   "pc": {
+    "prendida": 0
+   },
+   "camara": {
+    "pos": [
+     [
+      -0.13,
+      0.97,
+      2.1
+     ],
+     [
+      -0.13,
+      0.95,
+      1.8
+     ]
+    ],
+    "mira": [
+     -0.13,
+     0.91,
+     0.5
+    ],
+    "fov": 34
+   },
+   "piezas": {
+    "celular": {
+     "ver": true,
+     "pos": [
+      [
+       -0.13,
+       0.2,
+       0.8
+      ],
+      [
+       -0.13,
+       1.02,
+       0.8
+      ]
+     ],
+     "giro": [
+      -4,
+      0,
+      0
+     ],
+     "escala": 0.85,
+     "pantalla": "Cami"
+    }
+   },
+   "dura": 0.5
+  },
+  {
+   "desde": {
+    "linea": 10,
+    "mas": -0.05,
+    "palabra": 4
+   },
+   "set": "banco",
+   "luz": {
+    "amb": 0.75,
+    "sol": 0.5,
+    "calida": 3.2
+   },
+   "pc": {
+    "prendida": 1
+   },
+   "camara": {
+    "pos": [
+     [
+      0.28,
+      1.29,
+      0.5
+     ],
+     [
+      0.32,
+      1.28,
+      0.1
+     ]
+    ],
+    "mira": [
+     0.38,
+     1.25,
+     -1.3
+    ],
+    "fov": [
+     34,
+     30
+    ],
+    "pulso": 1.6
+   },
+   "actores": {
+    "yo": {
+     "pos": [
+      0.38,
+      -0.3,
+      -1.3
+     ],
+     "giro": -8,
+     "miedo": 0.6,
+     "enojo": 0.2,
+     "ox": [
+      -0.8,
+      0.6
+     ],
+     "hy": -0.1
+    }
+   }
+  },
+  {
+   "desde": {
+    "linea": 11,
+    "mas": -0.1
+   },
+   "set": "banco",
+   "luz": {
+    "amb": 0.75,
+    "sol": 0.5,
+    "calida": 3.2
+   },
+   "pc": {
+    "prendida": [
+     1,
+     0.6
+    ]
+   },
+   "camara": {
+    "pos": [
+     [
+      0.35,
+      1.1,
+      2.2
+     ],
+     [
+      0.0,
+      0.75,
+      1.05
+     ]
+    ],
+    "mira": [
+     [
+      -0.2,
+      0.7,
+      0
+     ],
+     [
+      -0.4,
+      0.52,
+      0
+     ]
+    ],
+    "fov": [
+     40,
+     36
+    ]
+   },
+   "piezas": {
+    "mano": {
+     "ver": true,
+     "dedos": "abierta",
+     "pos": [
+      [
+       -0.1,
+       0.3,
+       1.0
+      ],
+      [
+       -0.3,
+       0.45,
+       0.5
+      ]
+     ],
+     "giro": [
+      14,
+      0,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "desde": {
+    "linea": 12,
+    "mas": -0.1
+   },
+   "set": "banco",
+   "luz": {
+    "amb": 1.2,
+    "sol": 1.4,
+    "calida": 3
+   },
+   "pc": {
+    "prendida": 1
+   },
+   "camara": {
+    "pos": [
+     [
+      0.2,
+      1.3,
+      0.9
+     ],
+     [
+      0.24,
+      1.28,
+      0.6
+     ]
+    ],
+    "mira": [
+     0.36,
+     1.26,
+     -1.3
+    ],
+    "fov": 34
+   },
+   "actores": {
+    "yo": {
+     "pos": [
+      0.38,
+      -0.3,
+      -1.3
+     ],
+     "giro": -6,
+     "sonrisa": 0.8,
+     "ceja": 0.4,
+     "inc": 0.04
+    }
+   }
+  }
+ ],
+ "sonidos": [
+  {
+   "tipo": "mal",
+   "en": 0.1,
+   "vol": 0.7
+  },
+  {
+   "tipo": "clic",
+   "en": {
+    "linea": 1,
+    "mas": 0
+   }
+  },
+  {
+   "tipo": "golpe",
+   "en": {
+    "linea": 2,
+    "mas": -0.1
+   },
+   "vol": 0.4
+  },
+  {
+   "tipo": "clic",
+   "en": {
+    "linea": 3,
+    "mas": 0
+   }
+  },
+  {
+   "tipo": "pop",
+   "en": {
+    "linea": 4,
+    "mas": 0
+   }
+  },
+  {
+   "tipo": "barrido",
+   "en": {
+    "linea": 4,
+    "mas": 0,
+    "palabra": 3
+   },
+   "vol": 0.5
+  },
+  {
+   "tipo": "bien",
+   "en": {
+    "linea": 5,
+    "mas": 0,
+    "palabra": 7
+   },
+   "vol": 0.6
+  },
+  {
+   "tipo": "pitido",
+   "en": {
+    "linea": 6,
+    "mas": 0
+   },
+   "vol": 0.4
+  },
+  {
+   "tipo": "bien",
+   "en": {
+    "linea": 7,
+    "mas": 0
+   },
+   "vol": 0.7
+  },
+  {
+   "tipo": "susto",
+   "en": {
+    "linea": 8,
+    "mas": 0
+   },
+   "vol": 0.4
+  },
+  {
+   "tipo": "latidos",
+   "en": {
+    "linea": 9,
+    "mas": 0
+   },
+   "vol": 0.8,
+   "hasta": {
+    "linea": 11,
+    "mas": 1.4
+   }
+  },
+  {
+   "tipo": "golpe",
+   "en": {
+    "linea": 9,
+    "mas": 0,
+    "palabra": 5
+   },
+   "vol": 0.5
+  },
+  {
+   "tipo": "cuerdas",
+   "en": {
+    "linea": 11,
+    "mas": 0
+   },
+   "vol": 0.7,
+   "hasta": {
+    "linea": 11,
+    "mas": 0.55,
+    "fin": true
+   }
+  },
+  {
+   "tipo": "pop",
+   "en": {
+    "linea": 12,
+    "mas": 0
+   }
+  }
+ ],
+ "opciones": {
+  "a": "Le pregunta si fue ella",
+  "b": "Saca el otro módulo"
+ },
+ "venta": [
+  "Que nadie más toque tu PC",
+  "El ebook, en el link de la bio"
+ ],
+ "palabra": true
+}
