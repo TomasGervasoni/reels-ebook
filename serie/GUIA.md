@@ -130,6 +130,7 @@ La mesa está en y = 0. El gabinete ocupa x de -0.9 a 0.2 y llega a 1.13 de alto
 - Memorias: `etiqueta` (texto), `tono` (fondo de la etiqueta) y `alerta` (parpadea en rojo). Con `giro` [0, -90, -90] quedan acostadas, con la etiqueta de frente y legible.
 - `mano`: `dedos` en `apunta`, `agarra` o `abierta`. Los dedos miran al fondo (z negativo).
 - `celular`: `pantalla` es el texto que muestra.
+- `cable`: el de energía de la placa de video; arranca oculto. `suelto` (0 enchufado, 0.05 a medio entrar) y `alerta` (ranura en rojo). Queda cerca de x -0.17, y 0.46, z 0.25.
 - `pc` {"prendida": 0 a 1}: ventilador, luces y monitor. `pantalla` {lineas, fondo, color}: lo que se lee en el monitor.
 - `luz`: `amb`, `sol`, `calida`.
 - Una persona detrás del escritorio va en z -1.4 e y -0.3.

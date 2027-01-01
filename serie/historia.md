@@ -32,7 +32,10 @@ Final pensado: nadie le robó nada. La memoria distinta se la había cambiado su
 
 6. (006) Hoy: la PC de Lauti se reinicia sola en plena prueba (votos de la 005: A 0, B 0, gana A por regla; no se dice que el público eligió). Cami escribe "Se reinició, ¿no?" y sabía que iba a pasar. Enseña: reinicio seco bajo carga (fuente o conector), pantalla azul al azar (memoria, probar sin XMP o EXPO), rayas en pantalla (placa de video o su temperatura) (libro, "Qué significa cada síntoma"). Opciones: A revisa los conectores, B prueba sin XMP. Emociones: miedo y necesidad de saber.
 
+7. (007) Lauti revisa los conectores (votos de la 006: A 0, B 0, gana A por regla; no se dice que el público eligió). El cable de energía de la placa de video parecía enchufado y no lo estaba; lo traba y la PC aguanta la prueba. Cami escribe "Ese cable lo puse yo": ella estuvo adentro de la PC, no solo el service (contesta cómo sabía que se iba a reiniciar). Enseña: apagar, desenchufar y botón 10 segundos; empujar hasta que trabe; mirar de costado con linterna (libro, "Antes de meter mano" y "El conector 12V-2x6"). Opciones: A le pregunta qué más tocó, B vuelve a mirar la memoria. Emociones: alivio y golpe, suspenso. Estrena la pieza `cable`.
+
 ## Preguntas abiertas
 
 - ¿Quién le cambió la memoria por una más cara, y por qué? (se contesta en la parte 12 o antes)
 - ¿Quién es Cami y qué sabe? (abierta en la 002)
+- ¿Qué más tocó Cami adentro de la PC? (abierta en la 007, se contesta con la de la memoria, en la 12 o antes)
